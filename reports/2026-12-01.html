@@ -1,0 +1,523 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head>
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-gowcSnPCTEPl8tnB4OUtOYpTwNuhEscdVMm6dE9Mlb8='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self'; font-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>美股复盘日报 2026-12-01</title>
+<style>
+  :root{
+    --bg:#f7f8fa; --card:#ffffff; --text:#1a1a1a; --text-strong:#111111;
+    --muted:#5b6472; --muted-2:#6b7280; --border:#e5e8ee; --border-soft:#f0f2f5;
+    --accent:#1e3a5f; --accent-soft:#eef2ff;
+    --link:#2c5282;
+    --up-bg:#fde8e8; --up-fg:#c53030; --down-bg:#e6f6ec; --down-fg:#1e7d43; --flat-bg:#eef1f5; --flat-fg:#4a5568;
+    --lv-fg:#3730a3; --lv-s-bg:#e6f6ec; --lv-s-fg:#1e7d43; --lv-r-bg:#fde8e8; --lv-r-fg:#c53030; --lv-e-bg:#fef3e2; --lv-e-fg:#b45309; --lv-t-bg:#f3e8ff; --lv-t-fg:#6b21a8;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg:#0f1115; --card:#171a21; --text:#e8eaf0; --text-strong:#ffffff;
+      --muted:#a7aebc; --muted-2:#8b93a3; --border:#2a2f3a; --border-soft:#232833;
+      --accent:#7fa3d9; --accent-soft:#1e2a44;
+      --link:#7fb0ff;
+      --up-bg:#3a1d1d; --up-fg:#ff8f8f; --down-bg:#123526; --down-fg:#5fd08a; --flat-bg:#232833; --flat-fg:#a7aebc;
+      --lv-fg:#b4b8ff; --lv-s-bg:#123526; --lv-s-fg:#5fd08a; --lv-r-bg:#3a1d1d; --lv-r-fg:#ff8f8f; --lv-e-bg:#3a2a16; --lv-e-fg:#e8b06a; --lv-t-bg:#2a1f3a; --lv-t-fg:#c99bff;
+    }
+  }
+  body{margin:0;padding:12px;background:var(--bg);font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;color:var(--text);font-size:15px;line-height:1.6;}
+  .wrap{max-width:640px;margin:0 auto;}
+  .hero{background:#1e3a5f;color:#fff;border-radius:12px;padding:18px 16px;margin-bottom:12px;}
+  .hero h1{margin:0 0 6px;font-size:19px;font-weight:700;color:#fff;}
+  .hero .sub{font-size:12.5px;color:#dbe4f0;}
+  .mkt{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:12px 16px;margin-bottom:12px;}
+  .mkt-h{font-size:13px;font-weight:700;color:var(--text-strong);margin:0 0 8px;}
+  .mkt-h .asof{font-weight:400;font-size:11.5px;color:var(--muted);margin-left:6px;}
+  .mkt-grid{display:flex;gap:8px;flex-wrap:nowrap;}
+  .mkt-item{flex:1 1 0;min-width:0;background:var(--bg);border:1px solid var(--border-soft);border-radius:8px;padding:8px 10px;}
+  .mkt-name{font-size:11.5px;color:var(--muted);font-weight:600;white-space:nowrap;}
+  .mkt-val{font-size:16px;font-weight:800;color:var(--text-strong);font-family:ui-monospace,SFMono-Regular,Menlo,monospace;margin-top:2px;white-space:nowrap;}
+  .mkt-pct{font-size:13px;font-weight:700;margin-top:1px;white-space:nowrap;}
+  .mkt-dd{font-size:11px;color:var(--muted);margin-top:3px;white-space:nowrap;}
+  .mkt-dd b{color:var(--down-fg);font-weight:700;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;}
+  @media (max-width:420px){
+    .mkt-item{padding:7px 7px;}
+    .mkt-name{font-size:10.5px;}
+    .mkt-val{font-size:13px;}
+    .mkt-pct{font-size:11.5px;}
+    .mkt-dd{font-size:10px;}
+  }
+  .sec{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:14px 16px;margin-bottom:12px;}
+  .toc{display:flex;gap:6px;overflow-x:auto;margin:0 0 12px;padding:2px 0 4px;scrollbar-width:none;}
+  .toc::-webkit-scrollbar{display:none;}
+  .toc a{flex:none;font-size:12.5px;font-weight:600;color:var(--muted);background:var(--card);border:1px solid var(--border);border-radius:20px;padding:4px 11px;text-decoration:none;white-space:nowrap;transition:.15s;}
+  .toc a:hover{color:var(--accent);border-color:var(--accent);background:var(--accent-soft);}
+  .sec{scroll-margin-top:58px;}
+  .sec-h{font-size:15.5px;font-weight:700;color:var(--accent);margin:0 0 12px;padding-bottom:8px;border-bottom:2px solid var(--accent);}
+  .tone{display:inline-block;padding:1px 9px;border-radius:20px;font-size:12px;font-weight:600;margin-left:6px;}
+  .tone.up{background:var(--up-bg);color:var(--up-fg);}
+  .tone.down{background:var(--down-bg);color:var(--down-fg);}
+  .tone.flat{background:var(--flat-bg);color:var(--flat-fg);}
+  .hd{padding:12px 0;border-bottom:1px dashed var(--border);}
+  .hd:last-child{border-bottom:none;padding-bottom:0;}
+  .hd-key{background:linear-gradient(90deg,var(--accent-soft),transparent);border-left:3px solid var(--accent);padding-left:10px;border-radius:6px;margin:6px 0;}
+  .hd-h{display:flex;align-items:baseline;gap:8px;margin-bottom:3px;flex-wrap:wrap;}
+  .hd-name{font-weight:700;font-size:16px;color:var(--text-strong);}
+  .hd-tk{color:var(--muted);font-size:12px;font-weight:500;}
+  .lean{font-weight:600;font-size:12px;padding:1px 9px;border-radius:20px;margin-left:auto;}
+  .lean.up{background:var(--up-bg);color:var(--up-fg);}
+  .lean.down{background:var(--down-bg);color:var(--down-fg);}
+  .lean.flat{background:var(--flat-bg);color:var(--flat-fg);}
+  .hd-meta{font-size:12px;color:var(--muted);margin-bottom:6px;}
+  .op{padding:9px 0;border-bottom:1px solid var(--border-soft);}
+  .op:last-child{border-bottom:none;}
+  .op-h{display:flex;justify-content:space-between;align-items:baseline;gap:8px;margin-bottom:2px;}
+  .op-c{font-weight:600;font-size:13.5px;color:var(--text-strong);}
+  .op-date{color:var(--muted);font-weight:400;font-size:12px;}
+  .src-x{display:inline-block;font-size:9.5px;font-weight:800;line-height:1.5;padding:0 4px;margin-left:5px;border-radius:4px;background:var(--text-strong);color:var(--card);vertical-align:1px;letter-spacing:.5px;}
+  .op-d{font-size:13.5px;color:var(--text);margin-top:2px;}
+  .op-title{font-size:12.5px;color:var(--muted);margin-top:3px;font-style:italic;}
+  .op-q{font-size:13px;color:var(--muted);margin-top:4px;padding:6px 8px;background:var(--flat-bg);border-radius:6px;border-left:3px solid var(--muted-2);}
+  .op-tag{font-size:12px;color:var(--text);margin-top:4px;}
+  .op-tag b{color:var(--muted);font-weight:600;}
+  .op-lv{margin:3px 0;}
+  .op-ts{margin-top:3px;font-size:12px;}
+  .tslink{color:var(--link);text-decoration:none;font-weight:600;}
+  .st{display:inline-block;padding:1px 7px;border-radius:6px;font-size:12px;font-weight:600;}
+  .st.up{background:var(--up-bg);color:var(--up-fg);}
+  .st.down{background:var(--down-bg);color:var(--down-fg);}
+  .st.flat{background:var(--flat-bg);color:var(--flat-fg);}
+  .c-up{color:var(--up-fg);font-weight:600;}
+  .c-down{color:var(--down-fg);font-weight:600;}
+  .c-flat{color:var(--flat-fg);}
+  .lv{display:inline-block;padding:1px 7px;border-radius:6px;font-size:12px;font-weight:600;margin:2px 4px 2px 0;background:var(--accent-soft);color:var(--lv-fg);}
+  .lv-s{background:var(--lv-s-bg);color:var(--lv-s-fg);}
+  .lv-r{background:var(--lv-r-bg);color:var(--lv-r-fg);}
+  .lv-e{background:var(--lv-e-bg);color:var(--lv-e-fg);}
+  .lv-t{background:var(--lv-t-bg);color:var(--lv-t-fg);}
+  .lv b.num{color:var(--text-strong);font-weight:800;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;}
+  /* 表格防溢出（2026-11-03）：fixed 布局 + colgroup 定宽 + 换行兜底 + 横向滚动容器，
+     杜绝手机端内容把表格撑出卡片边框（此前「关键价位一览」时间列溢出即此问题） */
+  .tbl-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch;}
+  table{width:100%;border-collapse:collapse;table-layout:fixed;font-size:13px;}
+  th{text-align:left;padding:7px 5px;color:var(--muted);font-weight:600;border-bottom:1px solid var(--border);font-size:12px;overflow-wrap:break-word;word-break:break-word;}
+  td{padding:8px 5px;border-bottom:1px solid var(--border-soft);vertical-align:top;color:var(--text);overflow-wrap:break-word;word-break:break-word;}
+  tr:last-child td{border-bottom:none;}
+  td b.num{color:var(--lv-fg);font-weight:800;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;}
+  /* 关键价位表：标的/博主/时间窄列 + 价位宽列，全部竖向居中（2026-11-03 用户反馈可读性） */
+  .lv-tbl td, .lv-tbl th{vertical-align:middle;}
+  .lv-tbl td, .lv-tbl th{padding-left:4px;padding-right:4px;}
+  .lv-tbl td:nth-child(1){font-size:12px;}
+  .lv-tbl td:nth-child(1) b{font-size:12.5px;}
+  .lv-tbl td:nth-child(2){font-size:11px;color:var(--muted);}
+  .lv-tbl td:nth-child(4){white-space:nowrap;text-align:right;padding-right:8px;}
+  .tk{color:var(--muted-2);font-size:11.5px;font-weight:400;}
+  .ch{margin-bottom:10px;}
+  .ch-name{font-weight:700;font-size:14px;color:var(--text-strong);margin-bottom:4px;}
+  .empty{color:var(--muted);font-size:13px;}
+  .foot{text-align:center;color:var(--muted-2);font-size:11.5px;padding:8px 0 16px;}
+</style><style>
+  .snav{position:sticky;top:8px;z-index:20;display:flex;align-items:center;gap:10px;background:var(--card);border:1px solid var(--border);border-radius:10px;padding:7px 12px;margin:0 0 10px;font-size:13px;box-shadow:0 2px 10px rgba(15,23,42,.06);}
+  .snav a{color:var(--link);text-decoration:none;font-weight:600;white-space:nowrap;}
+  .snav a:hover{text-decoration:underline;}
+  .snav .sp{color:var(--muted-2);font-weight:400;white-space:nowrap;}
+  .snav .rt{margin-left:auto;display:flex;gap:10px;align-items:center;}
+  .snav2{position:static;box-shadow:none;margin:14px 0 0;justify-content:space-between;}
+  .bstamp{text-align:center;font-size:10.5px;color:var(--muted-2);padding:0 0 16px;}
+  #toTop{position:fixed;right:16px;bottom:18px;width:40px;height:40px;border-radius:50%;border:1px solid var(--border);background:var(--card);color:var(--link);font-size:17px;line-height:1;box-shadow:0 6px 18px rgba(15,23,42,.16);cursor:pointer;display:none;z-index:30;font-family:inherit;}
+  #toTop.show{display:block;}
+  @media (max-width:420px){ .snav{font-size:12px;gap:7px;} .snav .sp{display:none;} }
+</style></head><body><div class="wrap"><nav class="snav"><a href="/">← 首页</a><span class="sp">美股复盘日报 · 12.1</span><span class="rt"><a href="/reports/2026-11-30.html" title="更早一期">11.30 →</a></span></nav>
+<div class="hero">
+  <h1>美股复盘日报</h1>
+  <div class="sub">2026年12月1日 · 4 位博主 · 33 条观点 · 大盘<span class="tone up">偏多</span></div>
+</div>
+
+<div class="mkt">
+    <div class="mkt-h">📈 前一日美股指数<span class="asof">截至 2026-12-01 美东收盘</span></div>
+    <div class="mkt-grid"><div class="mkt-item">
+        <div class="mkt-name">道琼斯</div>
+        <div class="mkt-val">50,935.33</div>
+        <div class="mkt-pct c-up">▲ +0.22%</div>
+        <div class="mkt-dd">距高点 <b>-6.96%</b></div>
+      </div><div class="mkt-item">
+        <div class="mkt-name">标普500</div>
+        <div class="mkt-val">7,404.2</div>
+        <div class="mkt-pct c-up">▲ +0.81%</div>
+        <div class="mkt-dd">距高点 <b>-5.61%</b></div>
+      </div><div class="mkt-item">
+        <div class="mkt-name">纳斯达克</div>
+        <div class="mkt-val">24,800.05</div>
+        <div class="mkt-pct c-up">▲ +1.31%</div>
+        <div class="mkt-dd">距高点 <b>-10.54%</b></div>
+      </div></div>
+  </div>
+<nav class="toc"><a href="#s1">📌 持仓</a><a href="#s2">🌐 大盘</a><a href="#s3">📊 其他标的</a><a href="#s4">🎬 博主要点</a><a href="#s5">🎯 关键价位</a></nav>
+
+<div class="sec" id="s1">
+  <div class="sec-h">📌 一、我的持仓</div>
+  <div class="hd">
+        <div class="hd-h"><span class="hd-name">标普500ETF</span>
+        <span class="hd-tk">SPY</span>
+        <span class="lean up">偏多</span></div>
+        <div class="hd-meta">5 次提及 · 看多 4 / 看空 0</div>
+        <div class="op">
+    <div class="op-h"><span class="op-c">NaNa说美股<span class="op-date">·12/1</span></span>
+    <span class="st c-up">看多/持有·短期</span></div>
+    <div class="op-lv"><span class="lv lv-s">支撑 年线与月均线（今日站上）</span><span class="lv lv-r">阻力 <b class="num">7430-7450</b>（短线阻力）；<b class="num">7500</b>（反弹目标）</span><span class="lv lv-t">触发 若在<b class="num">7430-7500</b>滞涨且VIX站回<b class="num">20.5</b>上方，防范短线回踩</span><span class="lv lv-r">阻力 <b class="num">7500</b>（反弹空间）；<b class="num">7430-7450</b>（量化测试阻力区）</span></div>
+    <div class="op-d">标普成功站上年线与月均线，打开进一步反弹至7500的空间，情绪面快速回暖。量化买盘可能在未来2-3天继续托举SPX测试7430-7450阻力区。但短线已连涨数日，若SPX在7430-7500附近滞涨且VIX重新站回20.5上方，需防范短线回踩。</div>
+    <div class="op-q">「标普500指数今天成功站上年线与月均线，也打开了进一步反弹至7500的空间……量化买盘可能在未来 2–3 天继续托举 SPX 测试 7430–7450 阻力区……若 SPX 在 7430–7500 附近滞涨，且 VIX 重新站回 20.5 上方，需防范短线回踩」</div>
+    <div class="op-tag"><b>催化：</b>站上年线与月均线、量化买盘托举、经济韧性+AI买盘回流<br><b>风险：</b>7430-7500阻力滞涨、VIX站回20.5上方引发回踩、年K乖离+29%均值回归压力</div>
+    <div class="op-ts">⏱ <a href="https://www.youtube.com/watch?v=112yq4-JWEM&amp;t=355s" class="tslink">5:55 回看</a></div>
+    
+  </div><div class="op">
+    <div class="op-h"><span class="op-c">NaNa说美股<span class="op-date">·12/1</span></span>
+    <span class="st c-flat">中性/观望·长期</span></div>
+    <div class="op-lv"><span class="lv lv-s">支撑 <b class="num">6300</b>（<b class="num">11</b>月低点附近/MA<b class="num">5</b>共鸣支撑）</span><span class="lv lv-r">阻力 <b class="num">8400-8800</b>（通道上轨）；<b class="num">7850</b>（<b class="num">10</b>月高点）</span><span class="lv lv-t">触发 涨到通道上轨附近不要追涨；若<b class="num">2027</b>业绩预期差、AI盈利不及预期，大概率向下寻找MA<b class="num">5</b>与通道下轨共振支撑</span><span class="lv">目标 <b class="num">8400-8800</b>（<b class="num">2027</b>通道上轨/机构目标）</span></div>
+    <div class="op-d">年K视角：美股自2009年展开17年超级牛市、运行在斜率恒定通道内，当前距5年均线正乖离约+29%。过去35年除1998-1999互联网泡沫外，SPX极少长期维持高出MA5 30%以上，触及25-30%乖离+通道上轨后次年多横盘或回踩。11月曾下探6300附近但未触及MA5便被拉起、支撑未经充分换手。2027通道上轨压力/机构目标8400-8800，但很可能是AI大周期鱼尾行情或高位筑顶震荡年。</div>
+    <div class="op-q">「距离下方的 5年均线有高达 约 +29%的正乖离空间……每当指数向上脱离 MA 5 达到 25%–30% 且触及白色通道上轨时，随后一年都无一例外地出现了横向消化或向下回踩 MA5 的动作……2027年这个通道上轨压力大约在8400–8800点区间……明年也很可能是自2023年以来的本轮AI大周期的鱼尾行情或高位筑顶震荡区」</div>
+    <div class="op-tag"><b>催化：</b>年K多头趋势未破坏、机构2027目标8400-8800<br><b>风险：</b>正乖离+29%均值回归压力、2027鱼尾行情/高位筑顶、支撑未经换手检验</div>
+    <div class="op-ts">⏱ <a href="https://www.youtube.com/watch?v=112yq4-JWEM&amp;t=462s" class="tslink">7:42 回看</a></div>
+    
+  </div><div class="op">
+    <div class="op-h"><span class="op-c">⭐ 视野环球财经<span class="op-date">·12/1</span></span>
+    <span class="st c-up">看多/持有·中期</span></div>
+    <div class="op-lv"><span class="lv lv-s">支撑 <b class="num">728-753</b>震荡区间下沿；回撤<b class="num">720</b> / <b class="num">710</b>（中间位）</span><span class="lv lv-r">阻力 <b class="num">753</b>（震荡上沿强压力）；<b class="num">760</b>（期权上沿）</span><span class="lv lv-t">触发 若标普突破<b class="num">753</b>则圣诞行情乐观、看高一线；若久攻不过回撤<b class="num">20</b>块至<b class="num">720-710</b>仍属中间位</span><span class="lv lv-r">阻力 <b class="num">760</b>（<b class="num">12</b>/<b class="num">18</b>月期权上沿）；突破<b class="num">753</b>后看圣诞至<b class="num">1</b>月首周乐观</span></div>
+    <div class="op-d">标普连涨3日站回200日均线，现反弹到728-753震荡上沿的753区域。12/18月期权中枢740、上下约21，上可达760、下探720-710仍在回撤中间位、离前低很远，优势与位置均占优。关键看753能否突破：干过去则圣诞节至1月首周行情更乐观，是圣诞行情的潜在助推。</div>
+    <div class="op-q">「spy目前的情况是在753这个地方，大家注意753这个区域，728到753这个区域，现在正好反弹到这里，我们之前讲过的震荡上沿……740块钱上下21块钱左右，那网上就能跑到760亿，网下大概就能跑到720……把753如果能干过去，那圣诞节那段时间，一直到1月的头一个星期，那整体上可能状况就会更加乐观一些」</div>
+    <div class="op-tag"><b>催化：</b>12/18月期权押注上行至760、站回200日均线、连涨3日情绪好转<br><b>风险：</b>美联储12月转鹰、753上沿久攻不过回撤至720-710</div>
+    <div class="op-ts">⏱ <a href="https://www.youtube.com/watch?v=6EEzWrJoIJc&amp;t=1488s" class="tslink">24:48 回看</a></div>
+    
+  </div><div class="op">
+    <div class="op-h"><span class="op-c">阳光财经<span class="op-date">·12/1</span></span>
+    <span class="st c-up">看多/持有·中期</span></div>
+    <div class="op-lv"><span class="lv lv-r">阻力 <b class="num">7600</b>（前期横盘筹码换手区、易遇阻力）</span><span class="lv">目标 <b class="num">7600</b>（反弹目标/前期筹码密集区）</span></div>
+    <div class="op-d">标普上涨59.47点、+0.81%，日K收出6连阳。博主认为大盘常以V型反转见底、反弹时不再二次探底，行情在怀疑中天天上涨、越看越像V型。反弹目标可能到7600点，但该位置附近曾反复博弈、筹码换手多，反弹时极可能在前期横盘久的地方遇阻力。</div>
+    <div class="op-q">「今天标普指数上涨59.47点，涨幅0.81，日开线图收了6个连续的阳线……行情在怀疑中天天上涨，现在越看越像是一个V型，反弹的目标可能是7600点，那个位置附近曾经反复博弈，存在较多的筹码换手」</div>
+    <div class="op-tag"><b>催化：</b>V型反转形态确认、6连阳、AI泡沫未破、加息不可怕<br><b>风险：</b>7600点前期筹码换手区阻力、反弹后不再二次探底的形态判断风险</div>
+    <div class="op-ts">⏱ <a href="https://www.youtube.com/watch?v=nU8SAxs20wk&amp;t=8s" class="tslink">0:08 回看</a></div>
+    
+  </div><div class="op">
+    <div class="op-h"><span class="op-c">美投侃新闻<span class="op-date">·12/1</span></span>
+    <span class="st c-up">看多/持有·短期</span></div>
+    <div class="op-lv"><span class="lv lv-s">支撑 锤子线低点（上周三盘中大跌拉回位）</span><span class="lv lv-t">触发 市场稳住不再冒坏消息则空头回补推动上行；再来一次大跌则风控基金由买转卖</span><span class="lv">目标 往上<b class="num">4</b>%左右（高盛测算做市商追涨买盘最大位）</span></div>
+    <div class="op-d">上周三标普收出锤子线（盘中大跌收盘拉回、跌不下去信号），反弹已开始。空头规模占市值比创10年新高、对冲基金空头处5年99百分位，瑞银与Jason认为空头越拥挤回补力量越大；CTA（仓位-18%今年最低）、风险控制基金（仓位46%一年最低）、企业回购（每周500-550亿美元）三股力量可点火逼空。市场只需稳住、不再冒坏消息，空头回补就足以带动股价上行。高盛称现点位往上4%左右做市商追涨买盘最大。</div>
+    <div class="op-q">「上周三标普和纳指都收出了锤子线，也就是盘中大跌收盘又拉了回来，通常被看作跌不下去的信号……市场不需要新的利好，只要别再冒出坏消息，空头回补的力量就足以带动股价往上走……高盛估计在现在的点位往上4%左右，这股追涨的买盘会达到最大」</div>
+    <div class="op-tag"><b>催化：</b>锤子线见底信号、空头极拥挤、回补力量大、CTA/风控基金/回购三股买盘点火、做市商越涨越买<br><b>风险：</b>需市场先稳住、再来大跌则风控基金转为卖方、FOMC若转鹰打破逼空逻辑</div>
+    <div class="op-ts">⏱ <a href="https://www.youtube.com/watch?v=ZAC2p-HYP0I&amp;t=949s" class="tslink">15:49 回看</a></div>
+    
+  </div>
+      </div><div class="hd">
+        <div class="hd-h"><span class="hd-name">纳指100ETF</span>
+        <span class="hd-tk">QQQ</span>
+        <span class="lean up">偏多</span></div>
+        <div class="hd-meta">3 次提及 · 看多 2 / 看空 0</div>
+        <div class="op">
+    <div class="op-h"><span class="op-c">NaNa说美股<span class="op-date">·12/1</span></span>
+    <span class="st c-flat">中性/减仓·短期</span></div>
+    <div class="op-lv"><span class="lv lv-s">支撑 <b class="num">660</b>（今日站上）；月均线</span><span class="lv lv-r">阻力 <b class="num">680</b>（年线）；<b class="num">690-700</b>（空头聚集/减仓区）</span><span class="lv lv-t">触发 QQQ到<b class="num">690-700</b>附近分批减仓短线多单、现金比例提高到<b class="num">70</b>%观望</span><span class="lv">目标 <b class="num">680</b>（年线反弹目标）；<b class="num">690-700</b>（减仓区）</span></div>
+    <div class="op-d">QQQ今日一举站上660和月均线，若动能持续反弹目标扩展至680年线附近。但博主认为FED加息在即、直接V反创新高较难，等QQQ到690-700附近空头将重新聚集，已开始分批减仓短线多单，准备把现金比例提高到70%观望，年底最后几天不想太激进。</div>
+    <div class="op-q">「QQQ今天一举站上660和月均线，如果动能持续，反弹目标进一步扩展到680年线附近……等QQQ来到690-700附近，空头将重新聚集，我已经开始分批减仓短线多单，等拉到690-700附近，我准备把现金比例提高到70%观望」</div>
+    <div class="op-tag"><b>催化：</b>站上660和月均线、AI算力链资金回流、反弹目标680年线<br><b>风险：</b>FED加息在即、690-700空头重新聚集、年底不宜激进</div>
+    <div class="op-ts">⏱ <a href="https://www.youtube.com/watch?v=112yq4-JWEM&amp;t=363s" class="tslink">6:03 回看</a></div>
+    
+  </div><div class="op">
+    <div class="op-h"><span class="op-c">⭐ 视野环球财经<span class="op-date">·12/1</span></span>
+    <span class="st c-up">看多/持有·中期</span></div>
+    <div class="op-lv"><span class="lv lv-s">支撑 <b class="num">640</b>（期权下沿）；<b class="num">617-635</b>（未到前低）</span><span class="lv lv-r">阻力 <b class="num">703</b>（反弹目标）；<b class="num">700</b></span><span class="lv lv-t">触发 标普过<b class="num">753</b>后QQQ反弹看<b class="num">703</b>；<b class="num">617-635</b>附近未破前低、维持向上押注</span><span class="lv lv-r">阻力 <b class="num">703</b>（反弹目标位）；<b class="num">700</b>（<b class="num">12</b>/<b class="num">18</b>期权上沿）</span></div>
+    <div class="op-d">QQQ反弹空间取决于标普：若标普过753，QQQ反弹区间可看接近703。12/18月期权中枢670、上下约30，上约700、下约640，617-635也未到前低，期权市场整体偏乐观、往上押注。仍需跨越美联储这一风险事件，只要不放鹰即为好事。</div>
+    <div class="op-q">「如果标普都能过753了，那只QQ怎么看呢？那QQQ，他的反弹的区间就可以看到接近703了……他的12月18号的期权波动是670块，上下大概30美元左右……加上30美元的话，大概你想想吧，那就是700块嘛……往下的话减去30块钱，那差不多就是640块嘛……617到635这个附近，也没有到前低」</div>
+    <div class="op-tag"><b>催化：</b>标普突破753带动、12/18期权押注上行至700、美联储不放鹰<br><b>风险：</b>美联储点阵图转鹰、标普753未过则QQQ反弹受阻</div>
+    <div class="op-ts">⏱ <a href="https://www.youtube.com/watch?v=6EEzWrJoIJc&amp;t=1575s" class="tslink">26:15 回看</a></div>
+    
+  </div><div class="op">
+    <div class="op-h"><span class="op-c">阳光财经<span class="op-date">·12/1</span></span>
+    <span class="st c-up">看多/持有·中期</span></div>
+    <div class="op-lv"><span class="lv lv-r">阻力 <b class="num">24826</b>（年线MA<b class="num">250</b>）</span><span class="lv lv-t">触发 站上年线<b class="num">24826</b>则恢复上升趋势</span></div>
+    <div class="op-d">纳指连续反弹，今天上涨320.84点、+1.31%收24800点，年线MA250点位24826，虽十分接近但今天还没站上。此次算二次探底、反弹速度较快，有可能本周一举站上年线、恢复上升趋势。</div>
+    <div class="op-q">「那只也是连续反弹，今天上涨了320.84点，涨幅百里点三一，收盘是24800点，年限MA250的点位是24826……虽然十分接近，但今天还是没有站上年限，纳指此次算二次探底，反弹速度较快，有可能在本周一举站上年限，恢复上升趋势」</div>
+    <div class="op-tag"><b>催化：</b>逼近年线24826、二次探底后快速反弹、AI算力链资金回流<br><b>风险：</b>年线24826尚未站上</div>
+    <div class="op-ts">⏱ <a href="https://www.youtube.com/watch?v=nU8SAxs20wk&amp;t=50s" class="tslink">0:50 回看</a></div>
+    
+  </div>
+      </div><div class="hd">
+        <div class="hd-h"><span class="hd-name">费城半导体ETF</span>
+        <span class="hd-tk">SMH</span>
+        <span class="lean up">偏多</span></div>
+        <div class="hd-meta">1 次提及 · 看多 1 / 看空 0</div>
+        <div class="op">
+    <div class="op-h"><span class="op-c">⭐ 视野环球财经<span class="op-date">·12/1</span></span>
+    <span class="st c-up">看多/持有·中期</span></div>
+    <div class="op-lv"><span class="lv lv-s">支撑 <b class="num">136-144</b>（突破后转强支撑）；<b class="num">117-124</b>（前方低点）</span><span class="lv lv-r">阻力 <b class="num">163-180</b>（一个月内市场未押注突破）</span><span class="lv lv-t">触发 维持在<b class="num">136</b>上方则向上突破概率更高；再次跌回<b class="num">136</b>下方则位置偏低转弱</span><span class="lv lv-s">支撑 …撑……<b class="num">12</b>月<b class="num">18</b>号，它是往上，我们说上下…</span></div>
+    <div class="op-d">费半今日站上144，收复此前强压力并转为强支撑。12/18月期权中枢145、上下约17.5，上方163-180一个月内市场没有押注突破，下方前方低点117-124大概率到不了。136-144为最近多空分界：维持在136上方则进一步向上突破概率更高，跌回136下方转弱。</div>
+    <div class="op-q">「《非诚勿扰计》今天是占上了144，这是收复了一个强支撑，现在变成了一个强支撑……12月18号，它是往上，我们说上下大概是145，上下17.5美元左右的波动……163到180，这个地方，一个月内市场没有压他突破……117到124……136到144，如果再次回到136下方，那他整个的位置偏低，就更加的弱势了，他一直能维持在136的上方，进一步向上突破的概率就更高」</div>
+    <div class="op-tag"><b>催化：</b>站上144强支撑转强支撑、半导体近期持续走强、136上方突破概率提升<br><b>风险：</b>跌回136下方转弱、163-180一个月内难突破</div>
+    <div class="op-ts">⏱ <a href="https://www.youtube.com/watch?v=6EEzWrJoIJc&amp;t=1367s" class="tslink">22:47 回看</a></div>
+    
+  </div>
+      </div><div class="hd">
+        <div class="hd-h"><span class="hd-name">谷歌</span>
+        <span class="hd-tk">GOOGL</span>
+        <span class="lean flat">分歧</span></div>
+        <div class="hd-meta">2 次提及 · 看多 1 / 看空 0</div>
+        <div class="op">
+    <div class="op-h"><span class="op-c">阳光财经<span class="op-date">·12/1</span></span>
+    <span class="st c-up">看多/持有·中期</span></div>
+    
+    <div class="op-d">博主判断谷歌基本上已经见底了。同时提到因现金流压力，谷歌与亚马逊、Meta都开始各种债权和股权融资，GPU租金下降的隐忧可能成为半导体和硬件行业未来一到两年的灰犀牛。</div>
+    <div class="op-q">「谷歌基本上已经见底了……连亚马逊、谷歌、Meta都因为现金流而开始各种债权和股权融资，这可能是半导体和硬件行业将未来一到两年的灰犀牛」</div>
+    <div class="op-tag"><b>催化：</b>股价基本见底<br><b>风险：</b>现金流压力下的债权股权融资、GPU租金下降隐忧</div>
+    <div class="op-ts">⏱ <a href="https://www.youtube.com/watch?v=nU8SAxs20wk&amp;t=800s" class="tslink">13:20 回看</a></div>
+    
+  </div><div class="op">
+    <div class="op-h"><span class="op-c">美投侃新闻<span class="op-date">·12/1</span></span>
+    <span class="st c-flat">中性/观望·短期</span></div>
+    
+    <div class="op-d">新闻提及：一群家长周二起诉谷歌，指控其强行向中小学生推送Gemini，要求移除教育产品中的AI功能或交由学校家长决定。此为彭博五大科技新闻之一，未涉及具体股价点位或操作建议。另在2.5万亿算力积压订单辨析中，微软、甲骨文、亚马逊、谷歌四大云厂商合计约2.48万亿美元。</div>
+    <div class="op-q">「一群家长周二起诉谷歌，指控其强行向中小学生推送Gemini，要求移除教育产品中的AI功能，或交由学校和家长决定」</div>
+    <div class="op-tag"><b>风险：</b>Gemini推送诉讼、AI教育产品合规风险</div>
+    <div class="op-ts">⏱ <a href="https://www.youtube.com/watch?v=ZAC2p-HYP0I&amp;t=1629s" class="tslink">27:09 回看</a></div>
+    
+  </div>
+      </div><div class="hd">
+        <div class="hd-h"><span class="hd-name">微软</span>
+        <span class="hd-tk">MSFT</span>
+        <span class="lean up">偏多</span></div>
+        <div class="hd-meta">2 次提及 · 看多 2 / 看空 0</div>
+        <div class="op">
+    <div class="op-h"><span class="op-c">⭐ 视野环球财经<span class="op-date">·12/1</span></span>
+    <span class="st c-up">看多/持有·长期</span></div>
+    <div class="op-lv"><span class="lv lv-s">支撑 <b class="num">445</b>（<b class="num">200</b>日均线，最差情形）；<b class="num">490</b>下方密集支撑区</span><span class="lv lv-r">阻力 <b class="num">505</b>（震荡上沿压力）；<b class="num">490</b>（破位后转压力）；<b class="num">514</b>（突破买回位）</span><span class="lv lv-t">触发 跌破<b class="num">490</b>为减仓位、反弹接近<b class="num">490</b>仍可减仓；下方止跌买回或突破<b class="num">514</b>买回；博主本人因成本低、信心足选择持有不动过财报</span></div>
+    <div class="op-d">博主的First第一大持仓、成本很低，仓位已14%接近个股15%上限。破490后进入振荡区，下方支撑密集随时止跌。12/18月期权中枢475、波动约30：最差下探445（200日均线），上约505仍过不了震荡上沿，未来一个月行情偏无聊。但博主对基本面与AI货币化信心足，明确持有不动过四季度财报；若仓位重拿不住，可反弹接近490减仓，下方止跌或突破514买回。</div>
+    <div class="op-q">「然后说一下我的第一大持仓微软……破490后不是一直在进入振荡区间了吗……市价就是475，还是12月18号……接近30美元的波动……最差的情况差不多往下走30块的话可以走到445块……那是200日均了……475加30块就能到505块，你还过不了震荡上沿的压力……因为他是我的第一大持仓，我的持仓成本是比较低的……我是很有信心拿着他度过四季度的财报的，所以我就不打算做任何的操作……跌破490是减仓的位置，那反弹接近490仍就是可以去减仓的位置，或者等下方止跌买回来，或者等上方突破514买回来」</div>
+    <div class="op-tag"><b>催化：</b>四季度财报（1月）、基本面便宜、AI货币化信心足、密集支撑随时止跌<br><b>风险：</b>破490后动能难恢复、宽幅震荡无聊、最差下探445（200日均）</div>
+    <div class="op-ts">⏱ <a href="https://www.youtube.com/watch?v=6EEzWrJoIJc&amp;t=1137s" class="tslink">18:57 回看</a></div>
+    
+  </div><div class="op">
+    <div class="op-h"><span class="op-c">阳光财经<span class="op-date">·12/1</span></span>
+    <span class="st c-up">看多/持有·中期</span></div>
+    
+    <div class="op-d">博主指出今天微软跌了一些，但认为『微软跌了不应该』——ANT（Anthropic）要抢企业端生意，微软的业务有那么好抢吗？表达对微软企业端业务护城河的信心，回调属错杀。</div>
+    <div class="op-q">「但是今天微软跌了一些，ANT要强企业端的生意，微软的业务有那么好抢吗，我觉得微软跌了不应该」</div>
+    <div class="op-tag"><b>催化：</b>企业端业务护城河稳固<br><b>风险：</b>ANT等AI公司抢企业端生意、短期回调</div>
+    <div class="op-ts">⏱ <a href="https://www.youtube.com/watch?v=nU8SAxs20wk&amp;t=806s" class="tslink">13:26 回看</a></div>
+    
+  </div>
+      </div><div class="hd">
+        <div class="hd-h"><span class="hd-name">英伟达</span>
+        <span class="hd-tk">NVDA</span>
+        <span class="lean up">偏多</span></div>
+        <div class="hd-meta">3 次提及 · 看多 2 / 看空 0</div>
+        <div class="op">
+    <div class="op-h"><span class="op-c">NaNa说美股<span class="op-date">·12/1</span></span>
+    <span class="st c-flat">中性/观望·短期</span></div>
+    <div class="op-lv"><span class="lv lv-t">触发 听证会后相关人士表态将直接影响股价短期走势，观望为主</span></div>
+    <div class="op-d">英伟达反弹2.8%，市场正评估黄仁勋听证会前加码国安合规与川普政府入股表态的多空影响，听证会后零星表态将直接影响短期走势。博主回溯：老黄出事前股价已滞涨滑坡、13F显示三季度减持机构众多，怀疑风波早有风声、老黄之事只是催化剂，本质是两党博弈的战略资产；小散总是后知后觉。</div>
+    <div class="op-q">「英伟达反弹2.8%。市场正评估黄仁勋听证会前夕加码国安合规措施与川普表态政府入股带来的多空影响……英伟达已经是两党博弈必争的战略资产……等事情爆出来时，股价早就已经跌了大半了」</div>
+    <div class="op-tag"><b>催化：</b>黄仁勋听证会国安合规措施、川普政府入股表态、AI算力链重新配置<br><b>风险：</b>听证会表态不确定、机构13F三季度大幅减持、两党博弈战略资产风险</div>
+    <div class="op-ts">⏱ <a href="https://www.youtube.com/watch?v=112yq4-JWEM&amp;t=946s" class="tslink">15:46 回看</a></div>
+    
+  </div><div class="op">
+    <div class="op-h"><span class="op-c">阳光财经<span class="op-date">·12/1</span></span>
+    <span class="st c-up">看多/持有·中期</span></div>
+    <div class="op-lv"><span class="lv lv-s">支撑 <b class="num">124.5</b>（恐慌底价/放量低点）</span><span class="lv lv-t">触发 <b class="num">12</b>月<b class="num">3</b>日公开听证会过关则风险降低、反弹概率增大</span></div>
+    <div class="op-d">黄仁勋国会听证证词强调美国式成功故事、主张AI基础设施建在美国标准之上、对中国有限供应以防养出竞争对手、主张开源模型、认错不认罪，博主判断老黄问题不大、立场未受离职风波影响。GTC大会发布太空级AI服务器、联合SpaceX推Kyber Galaxy，马斯克力挺复职。124.5或是恐慌砸出的底（当日成交量为近年最大、股价最低量能最大易成底），估值已跌到不贵区间，只要国安风波平稳过去反弹概率较大，12月3日公开听证会是关卡。</div>
+    <div class="op-q">「看起来，老黄问题不太大……英伟达延续反弹行情，之前的124.5可能是恐慌情绪下砸出来的底价……当股价最低，量能最大时，是完全有可能形成一个底部的……现在是跌到了一个估值不贵的区间，只要这次的国家安全风波平稳过去，国家反弹的概率较大……12月3号公开庭众可能是一个关卡，这一关过了，风险就会降低」</div>
+    <div class="op-tag"><b>催化：</b>黄仁勋听证问题不大、GTC大会太空AI服务器+SpaceX合作、马斯克力挺复职、估值不贵+放量见底<br><b>风险：</b>白宫入股方案不确定、12月3日公开听证会关卡、国安风波余波</div>
+    <div class="op-ts">⏱ <a href="https://www.youtube.com/watch?v=nU8SAxs20wk&amp;t=424s" class="tslink">7:04 回看</a></div>
+    
+  </div><div class="op">
+    <div class="op-h"><span class="op-c">美投侃新闻<span class="op-date">·12/1</span></span>
+    <span class="st c-up">看多/持有·中期</span></div>
+    <div class="op-lv"><span class="lv lv-t">触发 周四参议院公开听证会顺利过关后股价或打开上涨空间；短期不确定性未消前观望</span></div>
+    <div class="op-d">英伟达GTC大会发15篇公告覆盖全AI产业链，与Cerebras、SpaceX合作，联合台积电富士康美光在美建最高5000亿美元AI基础设施。川普考虑政府入股：Jason判断只入股不入局是最优情景、进董事会则对英伟达不是好事，但偏向白宫更可能只入股不入局。2.5万亿美元实为云计算积压算力租赁合同、非英伟达订单，不应当收入。股价短期看国会质询，周四参议院公开听证是核心关卡，老黄大概率顺利度过，但打开上涨空间需等质询过去。</div>
+    <div class="op-q">「我认为对英伟达来说不是一件好事，但目前我还是偏向认为白宫更可能只入股不入局……2.5万亿可以说明下游需求很旺，但我们不能直接当成英伟达的未来订单，更不能当成收入来算……要想看到股价真正打开上涨空间，也许还是要等这些质询先过去吧……我认为老黄大概率能顺利度过这几轮质询，大家不用过度担心」</div>
+    <div class="op-tag"><b>催化：</b>GTC大会15篇公告全产业链利好、在美建5000亿美元AI基础设施、政府只入股不入局概率大、下财年营收增75%指引照旧<br><b>风险：</b>政府入股若进董事会政企利益纠葛、周四参议院公开听证不确定性、2.5万亿非订单、市场误读风险、供应商涨价、毛利率70%底线未正面回应</div>
+    <div class="op-ts">⏱ <a href="https://www.youtube.com/watch?v=ZAC2p-HYP0I&amp;t=617s" class="tslink">10:17 回看</a></div>
+    
+  </div>
+      </div><div class="hd">
+        <div class="hd-h"><span class="hd-name">台积电</span>
+        <span class="hd-tk">TSM</span>
+        <span class="lean up">偏多</span></div>
+        <div class="hd-meta">1 次提及 · 看多 1 / 看空 0</div>
+        <div class="op">
+    <div class="op-h"><span class="op-c">美投侃新闻<span class="op-date">·12/1</span></span>
+    <span class="st c-up">看多/持有·中期</span></div>
+    
+    <div class="op-d">英伟达宣布联合台积电、富士康、美光等伙伴，在美国本土制造最高5000亿美元的AI基础设施产品，涵盖芯片、封装、服务器、供电散热全链条，符合川普制造业回流政策。台积电与博通今日领涨大科技、芯片股领涨大盘（费半+4.7%）。台积电作为英伟达美国本土AI基建的核心代工伙伴受益。</div>
+    <div class="op-q">「博通台积电领涨……英伟达还宣布要联合台积电 富士康 美光等伙伴，要在美国本土制造最高5000亿美元的 AI 基础设施产品，产品从芯片、封装、到服务器、加上供电和散热设备，全链条都包括在内了」</div>
+    <div class="op-tag"><b>催化：</b>参与英伟达5000亿美元在美AI基建、芯片股领涨、费半+4.7%、制造业回流政策<br><b>风险：</b>AI资本开支见顶隐忧、地缘政治与关税风险</div>
+    <div class="op-ts">⏱ <a href="https://www.youtube.com/watch?v=ZAC2p-HYP0I&amp;t=447s" class="tslink">7:27 回看</a></div>
+    
+  </div>
+      </div><div class="hd">
+        <div class="hd-h"><span class="hd-name">特斯拉</span>
+        <span class="hd-tk">TSLA</span>
+        <span class="lean flat">分歧</span></div>
+        <div class="hd-meta">1 次提及 · 看多 0 / 看空 0</div>
+        <div class="op">
+    <div class="op-h"><span class="op-c">阳光财经<span class="op-date">·12/1</span></span>
+    <span class="st c-flat">中性/观望·短期</span></div>
+    
+    <div class="op-d">博主提到特斯拉最近有合并传闻，感觉稳定在上涨。仅作简短提及，未给出具体点位或操作建议。</div>
+    <div class="op-q">「特斯拉最近有合并传闻，感觉稳定在上涨」</div>
+    <div class="op-tag"><b>催化：</b>合并传闻<br><b>风险：</b>传闻未证实</div>
+    <div class="op-ts">⏱ <a href="https://www.youtube.com/watch?v=nU8SAxs20wk&amp;t=794s" class="tslink">13:14 回看</a></div>
+    
+  </div>
+      </div>
+</div>
+
+<div class="sec" id="s2">
+  <div class="sec-h">🌐 二、大盘情况</div>
+  <p style="margin:0 0 8px;"><span class="tone up" style="margin-left:0;">偏多</span>
+  <span style="font-size:12.5px;color:var(--muted);margin-left:8px;">偏多 4</span></p>
+  <div class="op"><div class="op-h"><span class="op-c">视野环球财经</span><span class="st up">偏多</span></div><div class="op-d">美东12月1日周二晚，四大指数再次走高，标普和纳指100连续上涨3个交易日，标普站回200日移动平均线上方；上涨256只、下跌247只，广度较昨日明显改善。工业与科技领涨，医疗保健与避险消费落后，跷跷板效应明显。巴菲特今日去世（96岁）。博主核心判断：市场情绪明显好转、整体位置抬高，12月18日月期权押注整体往上；若标普能突破753、QQQ反弹看到703，圣诞节至1月第一周的行情可更乐观；最大风险事件仍是美联储12月议息，只要不转鹰即为利好。</div></div><div class="op"><div class="op-h"><span class="op-c">NaNa说美股</span><span class="st up">偏多</span></div><div class="op-d">12月1日周二美股三大指数继续上涨，标普+0.81%、纳指+1.31%、道指+0.22%。标普全球11月制造业PMI终值53.8低于预期，但ISM制造业55.4高于预期、就业指数54.2创逾四年新高，市场解读为经济扩张韧性而非滞胀，回到『经济韧性+AI主线买盘回流』逻辑。VIX跌破20触发量化被动加仓与Put平仓潮。板块切换明显：医疗/必选消费/房地产等防御板块走弱，资金回流科技。博主短线偏多但谨慎，已开始分批止盈，准备在QQQ到690-700时把现金比例提到70%观望。大空头Burry转向做空被过度抱团的高估值蓝筹『老登股』。</div></div><div class="op"><div class="op-h"><span class="op-c">阳光财经</span><span class="st up">偏多</span></div><div class="op-d">12月1日周二，标普上涨59.47点、+0.81%，日K收出6连阳；纳指涨320.84点、+1.31%收24800点、逼近年线MA250（24826）但未站上；道指涨111.6点、+0.22%基本收复年线。博主认为大盘常以V型反转见底、反弹不再二次探底，越看越像V型，反弹目标可能7600点，但前期横盘久的地方存在筹码换手、易遇阻力。整体无明显重大利空可将多年牛市转为熊市，AI泡沫未破、加息不可怕、川普见跌就救市。今日焦点是黄仁勋国会闭门听证证词，博主认为『老黄问题不太大』，英伟达或见底回升。</div></div><div class="op"><div class="op-h"><span class="op-c">美投侃新闻</span><span class="st up">偏多</span></div><div class="op-d">12月1日美股受AI交易回暖全线收高、三大股指连涨三天，VIX大跌12.3%重回20下方，芯片股领涨、费半大涨4.7%。节目先是全场致敬巴菲特（12月1日于奥马哈去世、享年96岁）。核心内容：①英伟达华盛顿GTC大会（黄仁勋缺席、副总裁代讲）发布15篇公告，与Cerebras/SpaceX合作、联合台积电富士康美光在美国建最高5000亿美元AI基础设施；川普考虑政府入股英伟达，分析师Jason判断『只入股不入局』概率大、若进董事会则非好事。②2.5万亿美元是云计算行业积压的算力租赁合同、非英伟达订单，不应直接当收入。③空头仓位处5年99百分位，瑞银认为CTA/风控基金/企业回购三股力量或点燃年末逼空行情。④分析师Justine认为经济不冷不热最好，美股后续上涨更靠盈利、对盈利不扎实公司需谨慎。</div></div>
+</div>
+
+<div class="sec" id="s3"><div class="sec-h">📊 三、其他标的共识</div><div class="tbl-wrap"><table>
+      <colgroup><col style="width:36%"><col style="width:16%"><col style="width:16%"><col style="width:16%"><col style="width:16%"></colgroup>
+      <tr><th>标的</th><th style="text-align:center">提及</th><th style="text-align:center">看多</th><th style="text-align:center">看空</th><th style="text-align:right">倾向</th></tr>
+      <tr><td>迈威尔 <span class="tk">MRVL</span></td>
+        <td style="text-align:center">3</td>
+        <td style="text-align:center" class="c-up">0</td>
+        <td style="text-align:center" class="c-down">0</td>
+        <td style="text-align:right" class="flat">分歧</td></tr><tr><td>Credo <span class="tk">CRDO</span></td>
+        <td style="text-align:center">1</td>
+        <td style="text-align:center" class="c-up">0</td>
+        <td style="text-align:center" class="c-down">1</td>
+        <td style="text-align:right" class="down">偏空</td></tr><tr><td>Cerebras <span class="tk">CBRS</span></td>
+        <td style="text-align:center">1</td>
+        <td style="text-align:center" class="c-up">0</td>
+        <td style="text-align:center" class="c-down">0</td>
+        <td style="text-align:right" class="flat">分歧</td></tr><tr><td>Robinhood <span class="tk">HOOD</span></td>
+        <td style="text-align:center">1</td>
+        <td style="text-align:center" class="c-up">0</td>
+        <td style="text-align:center" class="c-down">0</td>
+        <td style="text-align:right" class="flat">分歧</td></tr><tr><td>苹果 <span class="tk">AAPL</span></td>
+        <td style="text-align:center">1</td>
+        <td style="text-align:center" class="c-up">0</td>
+        <td style="text-align:center" class="c-down">1</td>
+        <td style="text-align:right" class="down">偏空</td></tr><tr><td>VIX恐慌指数 <span class="tk">^VIX</span></td>
+        <td style="text-align:center">2</td>
+        <td style="text-align:center" class="c-up">0</td>
+        <td style="text-align:center" class="c-down">1</td>
+        <td style="text-align:right" class="flat">分歧</td></tr>
+    </table></div></div>
+
+<div class="sec" id="s4">
+  <div class="sec-h">🎬 四、各博主视频要点</div>
+  <div class="hd hd-key">
+        <div class="hd-h"><span class="hd-name">⭐ 视野环球财经</span><span class="hd-tk">12/1</span><span class="st up">偏多</span></div>
+        <div class="op-title">美股 越来越高，圣诞前波动！SPY、SOXX、QQQ、MRVL、AVGO、MSFT！巴菲特去世，BRK更新！</div>
+        <div class="op-d">美东12月1日周二晚，四大指数再次走高，标普和纳指100连续上涨3个交易日，标普站回200日移动平均线上方；上涨256只、下跌247只，广度较昨日明显改善。工业与科技领涨，医疗保健与避险消费落后，跷跷板效应明显。巴菲特今日去世（96岁）。博主核心判断：市场情绪明显好转、整体位置抬高，12月18日月期权押注整体往上；若标普能突破753、QQQ反弹看到703，圣诞节至1月第一周的行情可更乐观；最大风险事件仍是美联储12月议息，只要不转鹰即为利好。</div>
+        <div class="op-tag"><b>宏观：</b>两项数据均偏正面：①11月ISM制造业PMI小幅降至55.4（预期55、前值55.5）仍好于预期，价格指数大幅降至70.2（预期71、前值75.2），就业54.2、新订单56.9，四项需求指标三项处扩张区间，需求端未大幅萎缩；②10月职位空缺从752.5万升至773.9万（高于前值746万），空缺率4.5%→4.6%，离职率2.1%不变。最大风险事件是美联储12月议息（带点阵图与经济前景摘要）：若转鹰、点阵图出现鹰派高点则对市场不利；若维持现状、含糊不给前瞻反倒是好事。本届美联储内部分歧很大，难以预判。</div>
+        <div class="op-tag"><b>热点：</b>工业（今日领涨）、科技（今日领涨）、半导体（近期持续走强）、医疗保健（表现落后）、避险消费/必需品（表现落后）</div>
+        <div class="op-tag"><b>要点：</b>标普、纳指100连涨3日，标普站回200日均线；上涨256只/下跌247只，广度改善，工业科技领涨、避险医疗落后；标普753是关键：728-753为震荡上沿，12/18期权740上下21（上760/下720-710）；突破753则圣诞至1月首周更乐观；QQQ反弹目标看703；12/18期权670上下30（上700/下640，617-635未到前低），若标普过753则QQQ跟涨；费半站上144、由强压力转强支撑；144上方突破概率更高，跌回136下方转弱，下方前低117-124，上方163-180；微软为第一大持仓、成本14%接近个股15%上限：破490进震荡、最差看445（200日均）、上方505，信心持有过四季度财报；跌破490减仓、反弹490附近减仓、下方止跌或突破514买回；MRVL财报营收同比+52%至31.5亿、EPS1.11、2028财年营收预期上调至220亿；160是重要技术支撑已跌破、反弹到153盘后回145，越接近160越成压，160-172区间自行观察是否减仓；AVGO博通从324跌破到278触底、三跳反弹回324-372强压力（压力由365上修至372）；过372看反转看前高，12/18期权340上下40（300-380）；巴菲特去世（96岁），伯克希尔A类股收盘859800美元、从25美元涨约34000倍、年化近20%；股价573、561-574近支撑、550下方正常、538强支撑、403前瞻估值下限；持仓约1600亿美元已安排子女基金会2034年前捐赠，不构成市场抛压</div>
+      </div><div class="hd">
+        <div class="hd-h"><span class="hd-name">NaNa说美股</span><span class="hd-tk">12/1</span><span class="st up">偏多</span></div>
+        <div class="op-title">Burry哥突袭老登们！NaNa说美股(2026.12.01)</div>
+        <div class="op-d">12月1日周二美股三大指数继续上涨，标普+0.81%、纳指+1.31%、道指+0.22%。标普全球11月制造业PMI终值53.8低于预期，但ISM制造业55.4高于预期、就业指数54.2创逾四年新高，市场解读为经济扩张韧性而非滞胀，回到『经济韧性+AI主线买盘回流』逻辑。VIX跌破20触发量化被动加仓与Put平仓潮。板块切换明显：医疗/必选消费/房地产等防御板块走弱，资金回流科技。博主短线偏多但谨慎，已开始分批止盈，准备在QQQ到690-700时把现金比例提到70%观望。大空头Burry转向做空被过度抱团的高估值蓝筹『老登股』。</div>
+        <div class="op-tag"><b>宏观：</b>数据面多空交织：标普全球11月制造业PMI终值53.8（低于初值和预期54.5、10月54.9，创3月以来最低）显示扩张势头被供应链瓶颈与高物价削弱；但ISM制造业55.4（高于预期55、近四年高位）、就业54.2逾四年新高主导盘面定价，市场押注12月9日加息，验证经济韧性。年K视角：美股自2009年起运行17年超级牛市、斜率恒定的上升通道，当前距5年均线正乖离约+29%，历史上触及25-30%乖离+通道上轨后（2014/2021年底）次年多横盘或回踩；2027目标位8400-8800，但很可能是AI大周期『鱼尾行情/高位筑顶震荡区』，涨到通道上轨附近勿追涨。</div>
+        <div class="op-tag"><b>热点：</b>科技（资金回流、AI算力链）、半导体/AI芯片（英伟达、MRVL、CRDO、CBRS）、网络安全（PANW、CRWD潜在做空目标）、防御板块走弱（医疗/必选消费/房地产）、利率敏感型股票（HOOD空头回补）</div>
+        <div class="op-tag"><b>要点：</b>标普+0.81%/纳指+1.31%/道指+0.22%，数据验证经济韧性，资金从防御板块回流科技；VIX跌破20（17-18强支撑区），触发波动率控制基金被动加仓与Put平仓潮；RV与VIX倒挂，一旦大盘受阻VIX从19反弹回23-25爆发力强，短线多单宜冲高分批止盈、勿在VIX触底18-19区追高；QQQ站上660和月均线，反弹目标看680年线；但到690-700空头将重新聚集，博主已分批减仓短线多单、准备把现金比例提到70%观望；标普站上年线与月均线，打开反弹至7500空间；量化买盘或测试7430-7450阻力，若在7430-7500滞涨且VIX站回20.5上方需防短线回踩；年K乖离+29%，2027通道上轨压力8400-8800、机构目标同区间；但2027或为AI大周期鱼尾行情/高位筑顶震荡年；大空头Burry做空苹果、好市多、摩根大通、可口可乐、GE、摩根士丹利、阿波罗、ARES、信达思、WCN等十大高估值蓝筹『老登股』，苹果估值高出10年均值60%+；另披露AAPL/APO/MS的Put持仓，PANW/CRWD列为潜在做空目标；MRVL盘后财报Q3营收31.6亿+52%、EPS1.11、Q4指引超预期但股价照跌；CRDO营收5.4亿+102%但毛利率低于预期股价跳水；CBRS与英伟达合作暴涨；NVDA反弹2.8%；HOOD将推周末交易跳空大涨</div>
+      </div><div class="hd">
+        <div class="hd-h"><span class="hd-name">阳光财经</span><span class="hd-tk">12/1</span><span class="st up">偏多</span></div>
+        <div class="op-title">传奇落幕，向股神巴菲特致敬。美股：黄仁勋讲了什么？【2026-12-01】</div>
+        <div class="op-d">12月1日周二，标普上涨59.47点、+0.81%，日K收出6连阳；纳指涨320.84点、+1.31%收24800点、逼近年线MA250（24826）但未站上；道指涨111.6点、+0.22%基本收复年线。博主认为大盘常以V型反转见底、反弹不再二次探底，越看越像V型，反弹目标可能7600点，但前期横盘久的地方存在筹码换手、易遇阻力。整体无明显重大利空可将多年牛市转为熊市，AI泡沫未破、加息不可怕、川普见跌就救市。今日焦点是黄仁勋国会闭门听证证词，博主认为『老黄问题不太大』，英伟达或见底回升。</div>
+        <div class="op-tag"><b>宏观：</b>10月职位空缺增加21.4万至773.9万、为2024年5月以来最高，明显高于预期745万，空缺率4.5%→4.6%，失业率预计仍低，下周加息基本定了；11月ISM制造业PMI 55.4、连续11个月扩张，经济较强劲、实体工业需求走强。宏观隐忧：GPU租赁价格下降使负债率高的云服务商收入端承压、债权端利息高企，可能导致服务器订单减少；亚马逊、谷歌、Meta因现金流开始各种债权和股权融资，这可能是半导体和硬件行业未来一到两年的『灰犀牛』。</div>
+        <div class="op-tag"><b>热点：</b>大盘指数（标普6连阳、纳指逼近年线）、AI芯片/半导体（英伟达听证会、CBRS合作、GTC大会）、网络安全（CRWD与AWS合作）、贵金属/白银（ANT新股）、云计算（AMZN可转债、GPU租金下降隐忧）</div>
+        <div class="op-tag"><b>要点：</b>标普+0.81%收6连阳，反弹目标看7600点（前期筹码换手区、易遇阻力）；纳指收24800逼近年线24826未站上，道指基本收复年线；破年线不是转熊信号反是抄底机会；黄仁勋国会闭门听证证词：强调美国式成功故事、主张AI基础设施建在美国标准上、对中国有限供应防养竞争对手、主张开源模型、认错不认罪；博主判断老黄问题不大、立场未受离职风波影响；英伟达GTC大会：AI服务器升级版能承受太空环境、联合SpaceX推Kyber Galaxy明年发售到太空；马斯克力挺黄仁勋复职；124.5或为恐慌底价（当日成交量为近年最大）；跌到估值不贵区间，12月3日公开听证会是关卡；白宫认真考虑入股英伟达，方案与资金来源不确定、操作难度大；CBRS与英伟达达成多年期合作盘前涨22.59%收涨17%；AMZN发行130亿美元可转债（上次1999/2000互联网泡沫期），票面利率不到1%，因资本支出现金流吃紧；可转债低息利好利润但转股相当于增发不利股价；ANT（Anthropic）见底回升收110、未创上市新高；木头姐最低位割英伟达买入，目标价汇丰90最低、Wedbush 300最高；风险在算力租赁成本高、创始股F股控股、原始股套现倾向；MRVL盘后财报跌5个多点（营收31.6亿略超预期、EPS1.1亿超预期）；CRWD扩大与AWS合作；谷歌基本见底、特斯拉有合并传闻稳定上涨、微软跌了不应该（ANT抢企业端生意）</div>
+      </div><div class="hd">
+        <div class="hd-h"><span class="hd-name">美投侃新闻</span><span class="hd-tk">12/1</span><span class="st up">偏多</span></div>
+        <div class="op-title">An Era Has Ended! Is NVIDIA Becoming a State-Owned Enterprise? Is a Year-End Short Squeeze Coming...</div>
+        <div class="op-d">12月1日美股受AI交易回暖全线收高、三大股指连涨三天，VIX大跌12.3%重回20下方，芯片股领涨、费半大涨4.7%。节目先是全场致敬巴菲特（12月1日于奥马哈去世、享年96岁）。核心内容：①英伟达华盛顿GTC大会（黄仁勋缺席、副总裁代讲）发布15篇公告，与Cerebras/SpaceX合作、联合台积电富士康美光在美国建最高5000亿美元AI基础设施；川普考虑政府入股英伟达，分析师Jason判断『只入股不入局』概率大、若进董事会则非好事。②2.5万亿美元是云计算行业积压的算力租赁合同、非英伟达订单，不应直接当收入。③空头仓位处5年99百分位，瑞银认为CTA/风控基金/企业回购三股力量或点燃年末逼空行情。④分析师Justine认为经济不冷不热最好，美股后续上涨更靠盈利、对盈利不扎实公司需谨慎。</div>
+        <div class="op-tag"><b>宏观：</b>ISM制造业11月55.4（高于预期、连续11个月扩张，新订单/就业/供应商为驱动，生产掉4.2点、价格指数75.2→70.2但原材料已连涨26个月）；10月JOLTS职位空缺774万（增21.4万、远高于预期、创2024年5月新高，但金融保险占3/4难持续），裁员低位、离职率回落2.1%，就业处『不招不裁不走不跳』状态。10年期美债收益率站上5%。分析师认为经济强劲使美联储难有不加息理由，美股难再靠估值支撑、上涨更靠企业盈利；周五非农或改变官员口风。VIX从11月20日高点已跌约35%、与RV差从90缩至70，极端情绪消退。</div>
+        <div class="op-tag"><b>热点：</b>AI芯片/半导体（费半+4.7%、英伟达GTC、博通台积电领涨）、AI基础设施（英伟达联合台积电富士康美光5000亿美元）、燃料电池/电网（Bloom Energy两天涨近4成）、网络安全（OKTA财报、AWS芯片）、银行股（相对标普落差基本收复）</div>
+        <div class="op-tag"><b>要点：</b>致敬巴菲特：12月1日于奥马哈去世享年96岁，1965年接手伯克希尔做成超1万亿美元市值；1965-2024股价涨超5.5万倍、同期标普约390倍，身家约1600亿美元、承诺捐99%；英伟达GTC大会15篇公告：与Cerebras合作（英伟达读题+Cerebras写_answer提速）、与SpaceX合作太空数据中心（太空版GPU体积仅1%、明年上太空）、联合台积电富士康美光在美国建最高5000亿美元AI基础设施；川普考虑政府直接入股英伟达（去年8月已取得英特尔9.9%股权）；Jason判断只入股不入局是最优情景、进董事会则对英伟达不是好事，但偏向白宫更可能只入股不入局；2.5万亿美元辨析：是云计算行业积压的未交付算力租赁合同（含OpenAI与亚马逊1380亿美元合同、微软甲骨文亚马逊谷歌合计约2.48万亿、加CoreWeave/Nebius约2.65万亿），非英伟达订单、更不能当收入；季度实际增速约7%非25%；英伟达股价短期看国会质询，周四参议院公开听证会是核心关卡；Jason认为老黄大概率顺利度过、不用过度担心，但打开上涨空间需等质询过去；逼空行情：对冲基金空头处5年99百分位、标普空头占市值比创10年新高；三股点火力量=CTA（全球股票仓位-18%今年最低、短期趋势翻转）、风险控制基金（仓位46%一年最低、若每日波动0.5%一个月可买回超1000亿美元）、企业回购（年底前每周500-550亿美元）；高盛称点位往上4%左右做市商追涨买盘最大；BE（Bloom Energy）两天涨近4成：SpaceX拟用其燃料电池给240亿美元数据中心供电（最多4.3GW、90天供电优势）；华尔街担忧产能（年初约1GW、年底翻倍2GW、彭博称交三家至少4年）、许可文件非正式合同；大摩认为落地概率不低、产能问题没那么大；Justine观点：市场对经济放缓担忧告一段落，但经济太强使美联储难不加息，美股上涨更靠盈利、对盈利不扎实或不可持续的公司需注意</div>
+      </div>
+</div>
+
+<div class="sec" id="s5"><div class="sec-h">🎯 五、关键价位一览</div><div class="tbl-wrap"><table class="lv-tbl">
+      <colgroup><col style="width:20%"><col style="width:16.5%"><col style="width:50.5%"><col style="width:13%"></colgroup>
+      <tr><th>标的</th><th>博主</th><th>价位</th><th>时间</th></tr>
+      <tr><td><b>标普500ETF</b>⭐ <span class="tk">SPY</span></td>
+          <td>NaNa说美股</td>
+          <td>支撑 年线与月均线（今日站上）<br>阻力 <b class="num">7430-7450</b>（短线阻力）；<b class="num">7500</b>（反弹目标）<br>触发 若在<b class="num">7430-7500</b>滞涨且VIX站回<b class="num">20.5</b>上方，防范短线回踩<br>阻力 <b class="num">7500</b>（反弹空间）；<b class="num">7430-7450</b>（量化测试阻力区）</td>
+          <td><a href="https://www.youtube.com/watch?v=112yq4-JWEM&amp;t=355s" class="tslink">5:55</a></td></tr><tr><td><b>纳指100ETF</b>⭐ <span class="tk">QQQ</span></td>
+          <td>NaNa说美股</td>
+          <td>支撑 <b class="num">660</b>（今日站上）；月均线<br>阻力 <b class="num">680</b>（年线）；<b class="num">690-700</b>（空头聚集/减仓区）<br>触发 QQQ到<b class="num">690-700</b>附近分批减仓短线多单、现金比例提高到<b class="num">70</b>%观望<br>目标 <b class="num">680</b>（年线反弹目标）；<b class="num">690-700</b>（减仓区）</td>
+          <td><a href="https://www.youtube.com/watch?v=112yq4-JWEM&amp;t=363s" class="tslink">6:03</a></td></tr><tr><td><b>英伟达</b>⭐ <span class="tk">NVDA</span></td>
+          <td>NaNa说美股</td>
+          <td>触发 听证会后相关人士表态将直接影响股价短期走势，观望为主</td>
+          <td><a href="https://www.youtube.com/watch?v=112yq4-JWEM&amp;t=946s" class="tslink">15:46</a></td></tr><tr><td><b>迈威尔</b> <span class="tk">MRVL</span></td>
+          <td>NaNa说美股</td>
+          <td>触发 盘后多空继续消化财报，观察次日能否拉起</td>
+          <td><a href="https://www.youtube.com/watch?v=112yq4-JWEM&amp;t=805s" class="tslink">13:25</a></td></tr><tr><td><b>Cerebras</b> <span class="tk">CBRS</span></td>
+          <td>NaNa说美股</td>
+          <td>支撑 <b class="num">50</b>日均线（关键）；<b class="num">100</b>（回踩位）<br>阻力 <b class="num">160</b>（目标位）<br>触发 企稳<b class="num">50</b>日均线才看<b class="num">160</b>；无力突破<b class="num">50</b>日均线则回踩<b class="num">100</b><br>目标 <b class="num">160</b>（企稳<b class="num">50</b>日均线后目标）</td>
+          <td><a href="https://www.youtube.com/watch?v=112yq4-JWEM&amp;t=933s" class="tslink">15:33</a></td></tr><tr><td><b>Robinhood</b> <span class="tk">HOOD</span></td>
+          <td>NaNa说美股</td>
+          <td>触发 FOMC口风温和则延续反弹</td>
+          <td><a href="https://www.youtube.com/watch?v=112yq4-JWEM&amp;t=1039s" class="tslink">17:19</a></td></tr><tr><td><b>苹果</b> <span class="tk">AAPL</span></td>
+          <td>NaNa说美股</td>
+          <td>触发 跌回合理估值区间再考虑压箱底，现在不要碰</td>
+          <td><a href="https://www.youtube.com/watch?v=112yq4-JWEM&amp;t=692s" class="tslink">11:32</a></td></tr><tr><td><b>VIX恐慌指数</b> <span class="tk">^VIX</span></td>
+          <td>NaNa说美股</td>
+          <td>支撑 <b class="num">17-18</b>（强支撑区）<br>阻力 <b class="num">23-25</b>（反弹目标区）；<b class="num">20.5</b>（短线警戒）<br>触发 VIX触底<b class="num">18-19</b>区勿反向重仓追高；站回<b class="num">20.5</b>上方防大盘回踩<br>买点 …续暴跌已跌破<b class="num">20</b>关口，释放系统性买入燃料…</td>
+          <td><a href="https://www.youtube.com/watch?v=112yq4-JWEM&amp;t=180s" class="tslink">3:00</a></td></tr><tr><td><b>标普500指数</b>⭐ <span class="tk">^GSPC</span></td>
+          <td>NaNa说美股</td>
+          <td>支撑 <b class="num">6300</b>（<b class="num">11</b>月低点附近/MA<b class="num">5</b>共鸣支撑）<br>阻力 <b class="num">8400-8800</b>（通道上轨）；<b class="num">7850</b>（<b class="num">10</b>月高点）<br>触发 涨到通道上轨附近不要追涨；若<b class="num">2027</b>业绩预期差、AI盈利不及预期，大概率向下寻找MA<b class="num">5</b>与通道下轨共振支撑<br>目标 <b class="num">8400-8800</b>（<b class="num">2027</b>通道上轨/机构目标）</td>
+          <td><a href="https://www.youtube.com/watch?v=112yq4-JWEM&amp;t=462s" class="tslink">7:42</a></td></tr><tr><td><b>标普500ETF</b>⭐ <span class="tk">SPY</span></td>
+          <td>视野环球财经</td>
+          <td>支撑 <b class="num">728-753</b>震荡区间下沿；回撤<b class="num">720</b> / <b class="num">710</b>（中间位）<br>阻力 <b class="num">753</b>（震荡上沿强压力）；<b class="num">760</b>（期权上沿）<br>触发 若标普突破<b class="num">753</b>则圣诞行情乐观、看高一线；若久攻不过回撤<b class="num">20</b>块至<b class="num">720-710</b>仍属中间位<br>阻力 <b class="num">760</b>（<b class="num">12</b>/<b class="num">18</b>月期权上沿）；突破<b class="num">753</b>后看圣诞至<b class="num">1</b>月首周乐观</td>
+          <td><a href="https://www.youtube.com/watch?v=6EEzWrJoIJc&amp;t=1488s" class="tslink">24:48</a></td></tr><tr><td><b>纳指100ETF</b>⭐ <span class="tk">QQQ</span></td>
+          <td>视野环球财经</td>
+          <td>支撑 <b class="num">640</b>（期权下沿）；<b class="num">617-635</b>（未到前低）<br>阻力 <b class="num">703</b>（反弹目标）；<b class="num">700</b><br>触发 标普过<b class="num">753</b>后QQQ反弹看<b class="num">703</b>；<b class="num">617-635</b>附近未破前低、维持向上押注<br>阻力 <b class="num">703</b>（反弹目标位）；<b class="num">700</b>（<b class="num">12</b>/<b class="num">18</b>期权上沿）</td>
+          <td><a href="https://www.youtube.com/watch?v=6EEzWrJoIJc&amp;t=1575s" class="tslink">26:15</a></td></tr><tr><td><b>费城半导体ETF</b>⭐ <span class="tk">SOXX</span></td>
+          <td>视野环球财经</td>
+          <td>支撑 <b class="num">136-144</b>（突破后转强支撑）；<b class="num">117-124</b>（前方低点）<br>阻力 <b class="num">163-180</b>（一个月内市场未押注突破）<br>触发 维持在<b class="num">136</b>上方则向上突破概率更高；再次跌回<b class="num">136</b>下方则位置偏低转弱<br>支撑 …撑……<b class="num">12</b>月<b class="num">18</b>号，它是往上，我们说上下…</td>
+          <td><a href="https://www.youtube.com/watch?v=6EEzWrJoIJc&amp;t=1367s" class="tslink">22:47</a></td></tr><tr><td><b>微软</b>⭐ <span class="tk">MSFT</span></td>
+          <td>视野环球财经</td>
+          <td>支撑 <b class="num">445</b>（<b class="num">200</b>日均线，最差情形）；<b class="num">490</b>下方密集支撑区<br>阻力 <b class="num">505</b>（震荡上沿压力）；<b class="num">490</b>（破位后转压力）；<b class="num">514</b>（突破买回位）<br>触发 跌破<b class="num">490</b>为减仓位、反弹接近<b class="num">490</b>仍可减仓；下方止跌买回或突破<b class="num">514</b>买回；博主本人因成本低、信心足选择持有不动过财报</td>
+          <td><a href="https://www.youtube.com/watch?v=6EEzWrJoIJc&amp;t=1137s" class="tslink">18:57</a></td></tr><tr><td><b>迈威尔</b> <span class="tk">MRVL</span></td>
+          <td>视野环球财经</td>
+          <td>支撑 <b class="num">160</b>（重要技术支撑，已跌破）；<b class="num">145</b>（盘后回落中等支撑）；<b class="num">117</b>（前低）<br>阻力 <b class="num">160-172</b>（成压/减仓观察区）<br>触发 越接近<b class="num">160</b>越要注意成压；到<b class="num">160-172</b>区间盘中观察有无大量卖出/滞涨形态，出现则减仓，若连续增量上行则持有等突破<br>目标 合并前估值参考：<b class="num">27</b>年<b class="num">124-165</b> / <b class="num">28</b>年<b class="num">185-247</b></td>
+          <td><a href="https://www.youtube.com/watch?v=6EEzWrJoIJc&amp;t=696s" class="tslink">11:36</a></td></tr><tr><td><b>博通</b> <span class="tk">AVGO</span></td>
+          <td>视野环球财经</td>
+          <td>支撑 <b class="num">278</b>（本轮触底反弹位）；<b class="num">300</b>（期权下沿中等支撑）<br>阻力 <b class="num">324-372</b>（非常强的压力区）；<b class="num">372</b>（上修后压力位）<br>触发 到<b class="num">324-372</b>强压力需盘中观察能否形成滞涨/大量卖出形态再决定减仓；过<b class="num">372</b>则看反转、看前高<br>阻力 过<b class="num">372</b>看反转、看前高；<b class="num">12</b>/<b class="num">18</b>期权上沿<b class="num">380</b></td>
+          <td><a href="https://www.youtube.com/watch?v=6EEzWrJoIJc&amp;t=939s" class="tslink">15:39</a></td></tr><tr><td><b>伯克希尔</b> <span class="tk">BRK.B</span></td>
+          <td>视野环球财经</td>
+          <td>支撑 <b class="num">561-574</b>（近期支撑）；<b class="num">550</b>下方（正常回补）；<b class="num">538</b>（强支撑）；<b class="num">403</b>（前瞻估值下限）<br>触发 作为稳健长期配置与时间做朋友；大盘续涨时避险属性资金介入较难，需等待风险放大</td>
+          <td><a href="https://www.youtube.com/watch?v=6EEzWrJoIJc&amp;t=381s" class="tslink">6:21</a></td></tr><tr><td><b>标普500ETF</b>⭐ <span class="tk">SPY</span></td>
+          <td>阳光财经</td>
+          <td>阻力 <b class="num">7600</b>（前期横盘筹码换手区、易遇阻力）<br>目标 <b class="num">7600</b>（反弹目标/前期筹码密集区）</td>
+          <td><a href="https://www.youtube.com/watch?v=nU8SAxs20wk&amp;t=8s" class="tslink">0:08</a></td></tr><tr><td><b>纳指100ETF</b>⭐ <span class="tk">QQQ</span></td>
+          <td>阳光财经</td>
+          <td>阻力 <b class="num">24826</b>（年线MA<b class="num">250</b>）<br>触发 站上年线<b class="num">24826</b>则恢复上升趋势</td>
+          <td><a href="https://www.youtube.com/watch?v=nU8SAxs20wk&amp;t=50s" class="tslink">0:50</a></td></tr><tr><td><b>英伟达</b>⭐ <span class="tk">NVDA</span></td>
+          <td>阳光财经</td>
+          <td>支撑 <b class="num">124.5</b>（恐慌底价/放量低点）<br>触发 <b class="num">12</b>月<b class="num">3</b>日公开听证会过关则风险降低、反弹概率增大</td>
+          <td><a href="https://www.youtube.com/watch?v=nU8SAxs20wk&amp;t=424s" class="tslink">7:04</a></td></tr><tr><td><b>Anthropic</b> <span class="tk">ANT</span></td>
+          <td>阳光财经</td>
+          <td>阻力 上市新高（尚未创出）<br>目标 Wedbush <b class="num">300</b>（最高）；汇丰<b class="num">90</b>（最低）；多数机构&gt;<b class="num">100</b></td>
+          <td><a href="https://www.youtube.com/watch?v=nU8SAxs20wk&amp;t=653s" class="tslink">10:53</a></td></tr><tr><td><b>迈威尔</b> <span class="tk">MRVL</span></td>
+          <td>阳光财经</td>
+          <td></td>
+          <td><a href="https://www.youtube.com/watch?v=nU8SAxs20wk&amp;t=750s" class="tslink">12:30</a></td></tr><tr><td><b>英伟达</b>⭐ <span class="tk">NVDA</span></td>
+          <td>美投侃新闻</td>
+          <td>触发 周四参议院公开听证会顺利过关后股价或打开上涨空间；短期不确定性未消前观望</td>
+          <td><a href="https://www.youtube.com/watch?v=ZAC2p-HYP0I&amp;t=617s" class="tslink">10:17</a></td></tr><tr><td><b>标普500ETF</b>⭐ <span class="tk">SPY</span></td>
+          <td>美投侃新闻</td>
+          <td>支撑 锤子线低点（上周三盘中大跌拉回位）<br>触发 市场稳住不再冒坏消息则空头回补推动上行；再来一次大跌则风控基金由买转卖<br>目标 往上<b class="num">4</b>%左右（高盛测算做市商追涨买盘最大位）</td>
+          <td><a href="https://www.youtube.com/watch?v=ZAC2p-HYP0I&amp;t=949s" class="tslink">15:49</a></td></tr><tr><td><b>Bloom Energy</b> <span class="tk">BE</span></td>
+          <td>美投侃新闻</td>
+          <td>触发 等SpaceX正式下单、BE排得出产能，订单才能真正计入业绩预期</td>
+          <td><a href="https://www.youtube.com/watch?v=ZAC2p-HYP0I&amp;t=1260s" class="tslink">21:00</a></td></tr><tr><td><b>VIX恐慌指数</b> <span class="tk">^VIX</span></td>
+          <td>美投侃新闻</td>
+          <td>阻力 <b class="num">20</b>（今日跌破关口）<br>触发 VIX维持低位平稳是风控基金加仓的必要环境；再度大涨则反向</td>
+          <td><a href="https://www.youtube.com/watch?v=ZAC2p-HYP0I&amp;t=437s" class="tslink">7:17</a></td></tr>
+    </table></div></div>
+
+
+
+<nav class="snav snav2"><a href="/">← 返回首页</a><span class="rt"><a href="#">↑ 回到顶部</a></span></nav><div class="foot">AI 自动整理自 YouTube 公开视频 · 价位数字已高亮标注 · 时间戳可点击回看 · 不构成投资建议</div>
+<div class="bstamp">页面构建于 12-02 11:48（北京时间）· 若版式异常请强制刷新（浏览器缓存约10分钟）</div></div><button id="toTop" type="button" aria-label="回到顶部">↑</button><script>(function(){var b=document.getElementById('toTop');if(!b)return;var on=false;addEventListener('scroll',function(){var s=window.scrollY>600;if(s!==on){on=s;b.classList.toggle('show',s);}},{passive:true});b.addEventListener('click',function(){window.scrollTo({top:0,behavior:'smooth'});});})();</script></body></html>
