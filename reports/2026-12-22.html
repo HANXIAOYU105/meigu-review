@@ -1,0 +1,808 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head>
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-gowcSnPCTEPl8tnB4OUtOYpTwNuhEscdVMm6dE9Mlb8='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self'; font-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>美股复盘日报 2026-12-22</title>
+<style>
+  :root{
+    --bg:#f7f8fa; --card:#ffffff; --text:#1a1a1a; --text-strong:#111111;
+    --muted:#5b6472; --muted-2:#6b7280; --border:#e5e8ee; --border-soft:#f0f2f5;
+    --accent:#1e3a5f; --accent-soft:#eef2ff;
+    --link:#2c5282;
+    --up-bg:#fde8e8; --up-fg:#c53030; --down-bg:#e6f6ec; --down-fg:#1e7d43; --flat-bg:#eef1f5; --flat-fg:#4a5568;
+    --lv-fg:#3730a3; --lv-s-bg:#e6f6ec; --lv-s-fg:#1e7d43; --lv-r-bg:#fde8e8; --lv-r-fg:#c53030; --lv-e-bg:#fef3e2; --lv-e-fg:#b45309; --lv-t-bg:#f3e8ff; --lv-t-fg:#6b21a8;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg:#0f1115; --card:#171a21; --text:#e8eaf0; --text-strong:#ffffff;
+      --muted:#a7aebc; --muted-2:#8b93a3; --border:#2a2f3a; --border-soft:#232833;
+      --accent:#7fa3d9; --accent-soft:#1e2a44;
+      --link:#7fb0ff;
+      --up-bg:#3a1d1d; --up-fg:#ff8f8f; --down-bg:#123526; --down-fg:#5fd08a; --flat-bg:#232833; --flat-fg:#a7aebc;
+      --lv-fg:#b4b8ff; --lv-s-bg:#123526; --lv-s-fg:#5fd08a; --lv-r-bg:#3a1d1d; --lv-r-fg:#ff8f8f; --lv-e-bg:#3a2a16; --lv-e-fg:#e8b06a; --lv-t-bg:#2a1f3a; --lv-t-fg:#c99bff;
+    }
+  }
+  body{margin:0;padding:12px;background:var(--bg);font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;color:var(--text);font-size:15px;line-height:1.6;}
+  .wrap{max-width:640px;margin:0 auto;}
+  .hero{background:#1e3a5f;color:#fff;border-radius:12px;padding:18px 16px;margin-bottom:12px;}
+  .hero h1{margin:0 0 6px;font-size:19px;font-weight:700;color:#fff;}
+  .hero .sub{font-size:12.5px;color:#dbe4f0;}
+  .mkt{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:12px 16px;margin-bottom:12px;}
+  .mkt-h{font-size:13px;font-weight:700;color:var(--text-strong);margin:0 0 8px;}
+  .mkt-h .asof{font-weight:400;font-size:11.5px;color:var(--muted);margin-left:6px;}
+  .mkt-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;}
+  .mkt-item{min-width:0;background:var(--bg);border:1px solid var(--border-soft);border-radius:8px;padding:8px 10px;}
+  .mkt-name{font-size:11.5px;color:var(--muted);font-weight:600;white-space:nowrap;}
+  .mkt-val{font-size:16px;font-weight:800;color:var(--text-strong);font-family:ui-monospace,SFMono-Regular,Menlo,monospace;margin-top:2px;white-space:nowrap;}
+  .mkt-pct{font-size:13px;font-weight:700;margin-top:1px;white-space:nowrap;}
+  .mkt-dd{font-size:11px;color:var(--muted);margin-top:3px;white-space:nowrap;}
+  .mkt-dd b{color:var(--down-fg);font-weight:700;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;}
+  @media (max-width:560px){ .mkt-grid{grid-template-columns:repeat(2,1fr);} }
+  @media (max-width:420px){
+    .mkt-item{padding:7px 7px;}
+    .mkt-name{font-size:10.5px;}
+    .mkt-val{font-size:13px;}
+    .mkt-pct{font-size:11.5px;}
+    .mkt-dd{font-size:10px;}
+  }
+  /* TL;DR 今日速览（2026-12-15 日报优化 #1） */
+  .tldr{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:13px 16px;margin-bottom:12px;}
+  .tldr-h{font-size:15.5px;font-weight:700;color:var(--accent);margin:0 0 10px;padding-bottom:8px;border-bottom:2px solid var(--accent);}
+  .tldr-i{display:flex;gap:10px;align-items:flex-start;padding:7px 0;border-bottom:1px dashed var(--border);}
+  .tldr-i:last-child{border-bottom:none;padding-bottom:0;}
+  .tldr-i:first-of-type{padding-top:0;}
+  .tldr-n{flex:none;width:22px;height:22px;border-radius:50%;background:var(--accent-soft);color:var(--accent);font-size:12.5px;font-weight:800;display:flex;align-items:center;justify-content:center;margin-top:2px;}
+  .tldr-t{font-size:13.5px;color:var(--text);}
+  .tldr-t b{color:var(--text-strong);}
+  /* sparkline 走势线（日报优化 #14） */
+  .spark{display:block;width:100%;height:26px;margin-top:5px;}
+  .spark polyline{fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;}
+  .spark .sp-d{stroke:var(--down-fg);} .spark .sp-u{stroke:var(--up-fg);}
+  .mkt-note{font-size:12.5px;color:var(--muted);margin-top:9px;padding-top:8px;border-top:1px dashed var(--border);}
+  .mkt-note b{color:var(--text-strong);}
+  /* 一句话结论（日报优化 #9） */
+  .op-concl{font-size:13.5px;font-weight:700;color:var(--text-strong);margin:5px 0 3px;padding:5px 9px;background:var(--accent-soft);border-left:3px solid var(--accent);border-radius:5px;}
+  .op-brief{font-size:12.5px;color:var(--muted);margin:4px 0 2px;padding-left:10px;border-left:2px solid var(--border);}
+  /* 要点列表（日报优化 #3） */
+  .pts{margin:4px 0 0;padding:0 0 0 4px;list-style:none;}
+  .pts li{font-size:13px;color:var(--text);padding:5px 0 5px 16px;position:relative;border-bottom:1px dashed var(--border-soft);line-height:1.55;}
+  .pts li:last-child{border-bottom:none;}
+  .pts li::before{content:"";position:absolute;left:2px;top:12px;width:6px;height:6px;border-radius:2px;background:var(--accent);opacity:.55;}
+  /* 共识表多空条形（日报优化 #13） */
+  .bbar{height:12px;border-radius:6px;overflow:hidden;display:flex;background:var(--flat-bg);}
+  .bbar i{display:block;height:100%;}
+  .bbar .bu{background:var(--up-fg);} .bbar .bd{background:var(--down-fg);}
+  .bar-cell{display:flex;align-items:center;gap:6px;}
+  .bar-cell .bbar{flex:1;min-width:52px;}
+  .bar-cell small{flex:none;font-size:11px;color:var(--muted);white-space:nowrap;}
+  .tbl-note{font-size:11.5px;color:var(--muted);margin-top:8px;line-height:1.5;}
+  /* 关键价位分组（日报优化 #10） */
+  .grp{border:1px solid var(--border-soft);border-radius:10px;padding:10px 12px;margin-bottom:10px;background:var(--bg);}
+  .grp:last-child{margin-bottom:0;}
+  .grp-h{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap;margin-bottom:6px;padding-bottom:5px;border-bottom:1px solid var(--border);}
+  .grp-h b{font-size:14px;color:var(--text-strong);}
+  .grp-n{margin-left:auto;font-size:11px;color:var(--muted);white-space:nowrap;}
+  .grp-row{display:flex;align-items:flex-start;gap:8px;padding:7px 0;border-bottom:1px dashed var(--border);}
+  .grp-row:last-child{border-bottom:none;padding-bottom:0;}
+  .g-b{flex:none;width:76px;font-size:12px;font-weight:600;color:var(--text-strong);padding-top:1px;}
+  .g-p{flex:1;min-width:0;font-size:12.5px;color:var(--text);line-height:1.55;}
+  .g-p .gk{color:var(--muted);font-weight:600;}
+  .g-t{flex:none;font-size:11.5px;}
+  /* 价位轴（日报优化 #12，纯 CSS 定位） */
+  .axis-wrap{margin:6px 0 4px;overflow-x:auto;-webkit-overflow-scrolling:touch;}
+  .axis{position:relative;min-width:460px;height:130px;margin:2px 0 0;}
+  .ax-line{position:absolute;left:0;right:0;top:64px;height:2px;background:var(--border);border-radius:1px;}
+  .ax-band{position:absolute;top:61px;height:8px;border-radius:4px;background:var(--lv-e-bg);border:1px solid var(--lv-e-fg);opacity:.85;}
+  .ax-band span{position:absolute;top:14px;left:50%;transform:translateX(-50%);font-size:10px;color:var(--lv-e-fg);white-space:nowrap;font-weight:600;}
+  .ax-pt{position:absolute;top:0;bottom:0;width:0;}
+  .ax-pt i{position:absolute;top:60px;left:-5px;width:10px;height:10px;border-radius:50%;border:2px solid var(--card);box-shadow:0 0 0 1px var(--border);}
+  .ax-pt span{position:absolute;left:0;transform:translateX(-50%);font-size:10px;line-height:1.35;white-space:nowrap;text-align:center;}
+  .ax-pt span b{display:block;font-size:11.5px;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;}
+  .ax-pt.t span{top:0;}
+  .ax-pt.t2 span{top:34px;}
+  .ax-pt.b span{bottom:0;}
+  .ax-pt.b2 span{bottom:34px;}
+  .ax-pt.s i{background:var(--lv-s-fg);} .ax-pt.s span{color:var(--lv-s-fg);}
+  .ax-pt.r i{background:var(--lv-r-fg);} .ax-pt.r span{color:var(--lv-r-fg);}
+  .ax-pt.e i{background:var(--lv-e-fg);} .ax-pt.e span{color:var(--lv-e-fg);}
+  .ax-pt.nw i{background:var(--accent);width:12px;height:12px;left:-6px;transform:rotate(45deg);border-radius:2px;}
+  .ax-pt.nw span{color:var(--accent);font-weight:700;}
+  .ax-cap{font-size:10.5px;color:var(--muted);margin-top:2px;}
+  /* 分歧对比卡（日报优化 #2） */
+  .vs{border:1px solid var(--border-soft);border-radius:10px;overflow:hidden;background:var(--bg);}
+  .vs-sum{font-size:12.5px;color:var(--muted);padding:8px 12px;border-bottom:1px dashed var(--border);background:var(--card);}
+  .vs-cols{display:grid;grid-template-columns:1fr 1fr;}
+  @media (max-width:480px){ .vs-cols{grid-template-columns:1fr;} }
+  .vs-col{padding:10px 12px;}
+  .vs-col.bull{border-left:3px solid var(--up-fg);background:linear-gradient(90deg,var(--up-bg),transparent);}
+  .vs-col.bear{border-left:3px solid var(--down-fg);background:linear-gradient(90deg,var(--down-bg),transparent);}
+  .vs-col .op-c{display:block;margin-bottom:2px;}
+  .vs-col p{margin:0;font-size:12.5px;color:var(--text);line-height:1.55;}
+  /* 本周日历（日报优化 #4） */
+  .cal{display:flex;flex-direction:column;gap:8px;}
+  .cal-r{display:flex;gap:10px;align-items:flex-start;border:1px solid var(--border-soft);border-radius:10px;padding:9px 12px;background:var(--bg);}
+  .cal-r.key{border-color:var(--lv-t-fg);background:linear-gradient(90deg,var(--lv-t-bg),transparent);}
+  .cal-d{flex:none;width:64px;text-align:center;font-size:11px;color:var(--muted);font-weight:600;line-height:1.3;}
+  .cal-d b{display:block;font-size:16px;color:var(--text-strong);font-weight:800;}
+  .cal-e{flex:1;min-width:0;font-size:13px;color:var(--text);line-height:1.55;}
+  .cal-e .cal-src{font-size:11px;color:var(--muted);}
+  @media (max-width:420px){ .g-b{width:64px;font-size:11.5px;} }
+  .sec{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:14px 16px;margin-bottom:12px;}
+  .toc{display:flex;gap:6px;overflow-x:auto;margin:0 0 12px;padding:2px 0 4px;scrollbar-width:none;}
+  .toc::-webkit-scrollbar{display:none;}
+  .toc a{flex:none;font-size:12.5px;font-weight:600;color:var(--muted);background:var(--card);border:1px solid var(--border);border-radius:20px;padding:4px 11px;text-decoration:none;white-space:nowrap;transition:.15s;}
+  .toc a:hover{color:var(--accent);border-color:var(--accent);background:var(--accent-soft);}
+  .sec{scroll-margin-top:58px;}
+  .sec-h{font-size:15.5px;font-weight:700;color:var(--accent);margin:0 0 12px;padding-bottom:8px;border-bottom:2px solid var(--accent);}
+  .tone{display:inline-block;padding:1px 9px;border-radius:20px;font-size:12px;font-weight:600;margin-left:6px;}
+  .tone.up{background:var(--up-bg);color:var(--up-fg);}
+  .tone.down{background:var(--down-bg);color:var(--down-fg);}
+  .tone.flat{background:var(--flat-bg);color:var(--flat-fg);}
+  .hd{padding:12px 0;border-bottom:1px dashed var(--border);}
+  .hd:last-child{border-bottom:none;padding-bottom:0;}
+  .hd-key{background:linear-gradient(90deg,var(--accent-soft),transparent);border-left:3px solid var(--accent);padding-left:10px;border-radius:6px;margin:6px 0;}
+  .hd-h{display:flex;align-items:baseline;gap:8px;margin-bottom:3px;flex-wrap:wrap;}
+  .hd-name{font-weight:700;font-size:16px;color:var(--text-strong);}
+  .hd-tk{color:var(--muted);font-size:12px;font-weight:500;}
+  .lean{font-weight:600;font-size:12px;padding:1px 9px;border-radius:20px;margin-left:auto;}
+  .lean.up{background:var(--up-bg);color:var(--up-fg);}
+  .lean.down{background:var(--down-bg);color:var(--down-fg);}
+  .lean.flat{background:var(--flat-bg);color:var(--flat-fg);}
+  .hd-meta{font-size:12px;color:var(--muted);margin-bottom:6px;}
+  .op{padding:9px 0;border-bottom:1px solid var(--border-soft);}
+  .op:last-child{border-bottom:none;}
+  .op-h{display:flex;justify-content:space-between;align-items:baseline;gap:8px;margin-bottom:2px;}
+  .op-c{font-weight:600;font-size:13.5px;color:var(--text-strong);}
+  .op-date{color:var(--muted);font-weight:400;font-size:12px;}
+  .src-x{display:inline-block;font-size:9.5px;font-weight:800;line-height:1.5;padding:0 4px;margin-left:5px;border-radius:4px;background:var(--text-strong);color:var(--card);vertical-align:1px;letter-spacing:.5px;}
+  .op-d{font-size:13.5px;color:var(--text);margin-top:2px;}
+  .op-title{font-size:12.5px;color:var(--muted);margin-top:3px;font-style:italic;}
+  .op-q{font-size:13px;color:var(--muted);margin-top:4px;padding:6px 8px;background:var(--flat-bg);border-radius:6px;border-left:3px solid var(--muted-2);}
+  .op-tag{font-size:12px;color:var(--text);margin-top:4px;}
+  .op-tag b{color:var(--muted);font-weight:600;}
+  .op-lv{margin:3px 0;}
+  .op-ts{margin-top:3px;font-size:12px;}
+  .tslink{color:var(--link);text-decoration:none;font-weight:600;}
+  .st{display:inline-block;padding:1px 7px;border-radius:6px;font-size:12px;font-weight:600;}
+  .st.up{background:var(--up-bg);color:var(--up-fg);}
+  .st.down{background:var(--down-bg);color:var(--down-fg);}
+  .st.flat{background:var(--flat-bg);color:var(--flat-fg);}
+  .c-up{color:var(--up-fg);font-weight:600;}
+  .c-down{color:var(--down-fg);font-weight:600;}
+  .c-flat{color:var(--flat-fg);}
+  .lv{display:inline-block;padding:1px 7px;border-radius:6px;font-size:12px;font-weight:600;margin:2px 4px 2px 0;background:var(--accent-soft);color:var(--lv-fg);}
+  .lv-s{background:var(--lv-s-bg);color:var(--lv-s-fg);}
+  .lv-r{background:var(--lv-r-bg);color:var(--lv-r-fg);}
+  .lv-e{background:var(--lv-e-bg);color:var(--lv-e-fg);}
+  .lv-t{background:var(--lv-t-bg);color:var(--lv-t-fg);}
+  .lv b.num{color:var(--text-strong);font-weight:800;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;}
+  /* 表格防溢出（2026-11-03）：fixed 布局 + colgroup 定宽 + 换行兜底 + 横向滚动容器，
+     杜绝手机端内容把表格撑出卡片边框（此前「关键价位一览」时间列溢出即此问题） */
+  .tbl-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch;}
+  table{width:100%;border-collapse:collapse;table-layout:fixed;font-size:13px;}
+  th{text-align:left;padding:7px 5px;color:var(--muted);font-weight:600;border-bottom:1px solid var(--border);font-size:12px;overflow-wrap:break-word;word-break:break-word;}
+  td{padding:8px 5px;border-bottom:1px solid var(--border-soft);vertical-align:top;color:var(--text);overflow-wrap:break-word;word-break:break-word;}
+  tr:last-child td{border-bottom:none;}
+  td b.num{color:var(--lv-fg);font-weight:800;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;}
+  /* 关键价位表：标的/博主/时间窄列 + 价位宽列，全部竖向居中（2026-11-03 用户反馈可读性） */
+  .lv-tbl td, .lv-tbl th{vertical-align:middle;}
+  .lv-tbl td, .lv-tbl th{padding-left:4px;padding-right:4px;}
+  .lv-tbl td:nth-child(1){font-size:12px;}
+  .lv-tbl td:nth-child(1) b{font-size:12.5px;}
+  .lv-tbl td:nth-child(2){font-size:11px;color:var(--muted);}
+  .lv-tbl td:nth-child(4){white-space:nowrap;text-align:right;padding-right:8px;}
+  .tk{color:var(--muted-2);font-size:11.5px;font-weight:400;}
+  .ch{margin-bottom:10px;}
+  .ch-name{font-weight:700;font-size:14px;color:var(--text-strong);margin-bottom:4px;}
+  .empty{color:var(--muted);font-size:13px;}
+  .foot{text-align:center;color:var(--muted-2);font-size:11.5px;padding:8px 0 16px;}
+</style><style>
+  .snav{position:sticky;top:8px;z-index:20;display:flex;align-items:center;gap:10px;background:var(--card);border:1px solid var(--border);border-radius:10px;padding:7px 12px;margin:0 0 10px;font-size:13px;box-shadow:0 2px 10px rgba(15,23,42,.06);}
+  .snav a{color:var(--link);text-decoration:none;font-weight:600;white-space:nowrap;}
+  .snav a:hover{text-decoration:underline;}
+  .snav .sp{color:var(--muted-2);font-weight:400;white-space:nowrap;}
+  .snav .rt{margin-left:auto;display:flex;gap:10px;align-items:center;}
+  .snav2{position:static;box-shadow:none;margin:14px 0 0;justify-content:space-between;}
+  .bstamp{text-align:center;font-size:10.5px;color:var(--muted-2);padding:0 0 16px;}
+  #toTop{position:fixed;right:16px;bottom:18px;width:40px;height:40px;border-radius:50%;border:1px solid var(--border);background:var(--card);color:var(--link);font-size:17px;line-height:1;box-shadow:0 6px 18px rgba(15,23,42,.16);cursor:pointer;display:none;z-index:30;font-family:inherit;}
+  #toTop.show{display:block;}
+  @media (max-width:420px){ .snav{font-size:12px;gap:7px;} .snav .sp{display:none;} }
+</style></head><body><div class="wrap"><nav class="snav"><a href="/">← 首页</a><span class="sp">美股复盘日报 · 12.22</span><span class="rt"><a href="/reports/2026-12-21.html" title="更早一期">12.21 →</a></span></nav>
+<div class="hero">
+  <h1>美股复盘日报</h1>
+  <div class="sub">2026年12月22日 · 5 位博主 · 58 条观点 · 44 条价位 · 大盘<span class="tone flat">中性 0 / 中性 5</span></div>
+</div>
+
+<div class="mkt">
+    <div class="mkt-h">📈 前一日美股行情<span class="asof">截至 2026-12-22 美东收盘</span></div>
+    <div class="mkt-grid"><div class="mkt-item">
+        <div class="mkt-name">道琼斯</div>
+        <div class="mkt-val">49,781.23</div>
+        <div class="mkt-pct c-down">▼ -0.04%</div>
+        <div class="mkt-dd">距高点 <b>-9.07%</b></div>
+        <svg class="spark" viewBox="0 0 100 26" preserveAspectRatio="none"><polyline class="sp-d" points="0.0,5.0 3.4,4.0 6.9,4.7 10.3,4.5 13.8,7.3 17.2,10.5 20.7,12.6 24.1,16.8 27.6,20.4 31.0,14.9 34.5,13.3 37.9,12.7 41.4,10.5 44.8,10.3 48.3,9.8 51.7,8.6 55.2,9.0 58.6,10.5 62.1,11.8 65.5,10.6 69.0,10.6 72.4,16.6 75.9,17.2 79.3,19.0 82.8,22.0 86.2,21.2 89.7,17.2 93.1,15.0 96.6,14.1 100.0,14.2"/></svg>
+      </div><div class="mkt-item">
+        <div class="mkt-name">标普500</div>
+        <div class="mkt-val">7,318.07</div>
+        <div class="mkt-pct c-down">▼ -0.42%</div>
+        <div class="mkt-dd">距高点 <b>-6.71%</b></div>
+        <svg class="spark" viewBox="0 0 100 26" preserveAspectRatio="none"><polyline class="sp-d" points="0.0,6.4 3.4,4.0 6.9,4.7 10.3,5.4 13.8,9.0 17.2,10.9 20.7,11.3 24.1,15.0 27.6,21.6 31.0,13.5 34.5,14.4 37.9,14.8 41.4,12.0 44.8,10.8 48.3,9.3 51.7,9.4 55.2,9.3 58.6,12.0 62.1,13.8 65.5,13.0 69.0,13.0 72.4,18.2 75.9,17.7 79.3,19.7 82.8,22.0 86.2,20.0 89.7,14.5 93.1,11.9 96.6,10.7 100.0,11.5"/></svg>
+      </div><div class="mkt-item">
+        <div class="mkt-name">纳斯达克</div>
+        <div class="mkt-val">24,745.98</div>
+        <div class="mkt-pct c-down">▼ -1.08%</div>
+        <div class="mkt-dd">距高点 <b>-10.74%</b></div>
+        <svg class="spark" viewBox="0 0 100 26" preserveAspectRatio="none"><polyline class="sp-d" points="0.0,6.5 3.4,4.0 6.9,4.6 10.3,6.1 13.8,10.0 17.2,11.2 20.7,10.5 24.1,14.0 27.6,22.0 31.0,12.7 34.5,14.9 37.9,15.9 41.4,12.4 44.8,10.2 48.3,8.2 51.7,8.9 55.2,8.4 58.6,12.1 62.1,14.4 65.5,13.1 69.0,12.9 72.4,17.5 75.9,15.9 79.3,17.6 82.8,18.9 86.2,16.8 89.7,10.6 93.1,7.7 96.6,6.8 100.0,8.6"/></svg>
+      </div><div class="mkt-item">
+        <div class="mkt-name">特斯拉</div>
+        <div class="mkt-val">392.16</div>
+        <div class="mkt-pct c-up">▲ +0.16%</div>
+        
+        <svg class="spark" viewBox="0 0 100 26" preserveAspectRatio="none"><polyline class="sp-u" points="0.0,22.0 16.7,19.9 33.3,21.4 50.0,14.1 66.7,4.0 83.3,5.0 100.0,4.7"/></svg>
+      </div><div class="mkt-item">
+        <div class="mkt-name">白银 ETF</div>
+        <div class="mkt-val">37.42</div>
+        <div class="mkt-pct c-down">▼ -1.27%</div>
+        
+        <svg class="spark" viewBox="0 0 100 26" preserveAspectRatio="none"><polyline class="sp-d" points="0.0,18.8 16.7,10.8 33.3,14.0 50.0,4.0 66.7,11.5 83.3,17.4 100.0,22.0"/></svg>
+      </div><div class="mkt-item">
+        <div class="mkt-name">比特币 ETF</div>
+        <div class="mkt-val">26.59</div>
+        <div class="mkt-pct c-up">▲ +5.22%</div>
+        
+        <svg class="spark" viewBox="0 0 100 26" preserveAspectRatio="none"><polyline class="sp-u" points="0.0,6.9 16.7,13.0 33.3,22.0 50.0,9.3 66.7,11.6 83.3,17.0 100.0,4.0"/></svg>
+      </div></div>
+    <div class="mkt-note">📌 <b>这些数字意味着什么：</b><b>三大指数全线收跌</b>；纳斯达克距高点回撤最深（<b>-10.74%</b>）；比特币 ETF逆势走强（+5.22%）。</div>
+  </div>
+<div class="tldr" id="tldr">
+    <div class="tldr-h">⚡ 今日速览 · 只看这 3 条</div>
+    <div class="tldr-i"><span class="tldr-n">1</span><div class="tldr-t">三大指数全线收跌，标普收 <b class="num">7,318.07</b>（-0.42%），纳斯达克距高点回撤最深（-10.74%）。</div></div><div class="tldr-i"><span class="tldr-n">2</span><div class="tldr-t">本周核心变量：①芯片出口法案（转写称MATCH法案）已过国会待特朗普签署：Blackwell对华全面禁售，设备商服务在华已装机台也需许可证，商务部90天内列出关键设备清单，荷兰/日本150天内跟进否则美方规则适用于。</div></div><div class="tldr-i"><span class="tldr-n">3</span><div class="tldr-t">今日异动：比特币 ETF <b>+5.22%</b>、芯片 ETF <b>-4.74%</b>。</div></div>
+  </div>
+<nav class="toc"><a href="#s3">📊 共识</a><a href="#s1">📌 持仓</a><a href="#s2">🌐 大盘</a><a href="#s4">🎬 博主要点</a><a href="#s5">🎯 关键价位</a><a href="#s6">⚠️ 分歧</a><a href="#s7">📅 本周日历</a></nav>
+
+<div class="sec" id="s1">
+  <div class="sec-h">📌 一、我的持仓</div>
+  <div class="hd">
+        <div class="hd-h"><span class="hd-name">标普500ETF</span>
+        <span class="hd-tk">SPY</span>
+        <span class="lean up">偏多</span></div>
+        <div class="hd-meta">5 次提及 · 看多 1 / 看空 0 / 中性 4</div>
+        <div class="op">
+    <div class="op-h"><span class="op-c">NaNa说美股<span class="op-date">·12/22</span></span>
+    <span class="st c-flat">中性/持有·中期</span></div>
+    <div class="op-concl">下跌未破坏整体反弹结构，短线看涨情绪降温</div>
+    <div class="op-lv"><span class="lv lv-s">支撑 <b class="num">7200</b> / <b class="num">7270</b></span><span class="lv lv-r">阻力 <b class="num">7455</b> / <b class="num">7500</b></span><span class="lv lv-t">触发 回踩<b class="num">7200-7270</b>区域不跌破，反弹结构仍有机会延续；突破<b class="num">7455</b>点并经颈线突破确认完成潜在双底；站稳<b class="num">7500</b>点则中期趋势从偏弱转向中性；短期方向更多取决于关键价位<b class="num">7300</b>附近的资金博弈</span></div>
+    <div class="op-d">下跌未破坏整体反弹结构，短线看涨情绪降温；本轮反弹含约160亿美元空头回补，整体仓位仍偏空、无全面看多结构；回踩7200-7270不跌破反弹可延续，突破7455完成潜在双底需颈线确认，站稳7500中期趋势才由偏弱转中性，7300附近资金博弈定短期方向。</div>
+    <div class="op-q">「接下来最重要的观察位置仍然是7200至7270点区域……进一步突破 7455 点将完成潜在双底结构……如果站稳7500点，中期趋势才有更充分的理由从偏弱转向中性」</div>
+    <div class="op-tag"><b>催化：</b>回踩7200-7270区域不跌破则反弹结构延续、PCE数据温和触发空头回补与短线反弹、指数续涨迫使剩余空头回补、提供额外买盘<br><b>风险：</b>7300附近资金博弈失利、刚平仓空头重新建仓、PCE偏热引发利率重新定价波动、流动性收紧背景下行情突然逆转</div>
+    <div class="op-ts">⏱ <a href="https://www.youtube.com/watch?v=D4IEn5oezsg&amp;t=654s" class="tslink">10:54 回看</a></div>
+    
+  </div><div class="op">
+    <div class="op-h"><span class="op-c">阳光财经<span class="op-date">·12/22</span></span>
+    <span class="st c-up">看多/持有·短期</span></div>
+    <div class="op-concl">标普收跌0.42%（31.09点），下影线触及年线后反弹，博主认为整体仍有可能继续反弹</div>
+    <div class="op-lv"><span class="lv lv-t">触发 下影线触及年线后反弹，只要守住年线，整体仍有可能继续反弹</span></div>
+    <div class="op-d">标普收跌0.42%（31.09点），下影线触及年线后反弹，博主认为整体仍有可能继续反弹；但节日临近成交清淡，消费者信心大幅回落与油价反弹构成宏观扰动，反弹持续性待验证。</div>
+    <div class="op-q">「下影线碰到年线后反弹，整体看起来仍有可能继续反弹。」</div>
+    <div class="op-tag"><b>催化：</b>下影线触及年线后反弹，技术形态仍支持继续反弹、科技股大跌当日其他板块小幅上涨，市场并非全面走弱<br><b>风险：</b>节日临近成交活跃度下降、12月消费者信心指数回落至92.2、低于预期102、胡塞袭击沙特推升油价至93.68美元/桶，通胀压力居高不下</div>
+    <div class="op-ts">⏱ <a href="https://www.youtube.com/watch?v=M0dKQSeyrGQ&amp;t=9s" class="tslink">0:09 回看</a></div>
+    
+  </div><div class="op">
+    <div class="op-h"><span class="op-c">⭐ 视野环球财经<span class="op-date">·12/22</span></span>
+    <span class="st c-flat">中性/持有·短期</span></div>
+    <div class="op-concl">标普涨多跌少（309涨/191跌）且守住7250， 结构尚稳</div>
+    <div class="op-lv"><span class="lv lv-s">支撑 <b class="num">7250</b></span><span class="lv lv-r">阻力 <b class="num">7466</b> / <b class="num">7500</b></span><span class="lv lv-t">触发 <b class="num">7349</b>触发CTA小买（至少不砸盘）；<b class="num">7466</b>（接近<b class="num">7500</b>）触发约五六百亿CTA大买盘；若CTA加速买进助市场推上<b class="num">753</b>（SPY突破位）上方是好消息；圣诞前站上<b class="num">7500</b>为大惊喜</span></div>
+    <div class="op-d">标普涨多跌少（309涨/191跌）且守住7250， 结构尚稳；市场缺主动买盘，散户过节不愿抬轿、基金基本收工，只能靠CTA机械买盘助推。CTA触发位离现价不远，7349小买不砸盘、7466附近有五六百亿大买盘，若加速进场可助推上753（SPY突破位）上方。</div>
+    <div class="op-q">「现在标普还好，没有跌破7250，就是好事……没跌破7250，守住7250点就算赢；意外如果能推到7500点上方去在圣诞节前，那就是一个大惊喜。」</div>
+    <div class="op-tag"><b>催化：</b>CTA空头继续回补+7466约五六百亿机械买盘、圣诞行情窗口、周三PCE数据<br><b>风险：</b>芯片出口管制法案发酵压制半导体与风险偏好、主动买盘信心不足、消费者信心大幅下滑</div>
+    <div class="op-ts">⏱ <a href="https://www.youtube.com/watch?v=vdzxXEctjqA&amp;t=1505s" class="tslink">25:05 回看</a></div>
+    
+  </div><div class="op">
+    <div class="op-h"><span class="op-c">The Trading Apologist<span class="op-date">·12/22</span></span>
+    <span class="st c-flat">中性/观望·短期</span></div>
+    <div class="op-concl">标普500在200日均线附近遭拒，仍处上升楔形破位区与日线RSI下降趋势线下方，上方阻力沉重</div>
+    <div class="op-lv"><span class="lv lv-t">触发 站上200日线并翻回支撑则确认看涨突破；若回补缺口后再攻则Zweig冲刺大概率无法触发；跌破缺口并创更低低点则转向熊市防御</span></div>
+    <div class="op-d">标普500在200日均线附近遭拒，仍处上升楔形破位区与日线RSI下降趋势线下方，上方阻力沉重；博主保留对冲、不在阻力下方激进建仓，期望小幅回踩后迎来日线RSI的第四次突破。</div>
+    <div class="op-q">「200日均线附近的拒绝仍然是我们必须高度重视的事……若跌破这个缺口并创出更低低点，我认为就必须为持续时间更长的熊市做准备。（A rejection from around the 200 day moving average is still something we have to pay attention to... if we break down and drop below this gap and make a lower low, I would suggest that we would have to prepare for a longer run bear market.）」</div>
+    <div class="op-tag"><b>催化：</b>明日核心PCE/最终GDP/初请数据，利好则有望推过200日线、日线RSI下降趋势线第四次触碰突破机会、Zweig宽度冲刺若12/30前触发将是大级别利好<br><b>风险：</b>200日线与上升楔形破位区上方阻力重重、跌破缺口创更低低点则须为更长熊市做准备、10年期美债收益率若突破55周期均线将构成逆风</div>
+    <div class="op-ts">⏱ <a href="https://www.youtube.com/watch?v=x-Zt13KS9ng&amp;t=106s" class="tslink">1:46 回看</a></div>
+    
+  </div><div class="op">
+    <div class="op-h"><span class="op-c">美投侃新闻<span class="op-date">·12/22</span></span>
+    <span class="st c-flat">中性/观望·短期</span></div>
+    <div class="op-concl">芯片出口管制法案落地引发芯片板块重挫、大科技涨跌互现</div>
+    <div class="op-lv"><span class="lv lv-t">触发 1月10日前后若中国反制升级或稀土管制恢复，警惕波动率走高</span></div>
+    <div class="op-d">芯片出口管制法案落地引发芯片板块重挫、大科技涨跌互现；1月10日贸易休战与中国稀土管制暂停同日到期，中国反制是大概率事件，稀土或再成筹码，1月10日前后市场波动率或维持高位，短期宜防范波动。</div>
+    <div class="op-q">「因此在1月10日前后，市场波动率可能还会维持在高位」</div>
+    <div class="op-tag"><b>催化：</b>法案签署落地、商务部细则明朗后政策不确定性收敛<br><b>风险：</b>1月10日贸易休战与稀土管制暂停到期，中国反制或升级、芯片板块情绪波动向大盘传导，中东局势推升油价添通胀变数</div>
+    <div class="op-ts">⏱ <a href="https://www.youtube.com/watch?v=YFRH61jUXZg&amp;t=387s" class="tslink">6:27 回看</a></div>
+    
+  </div>
+      </div><div class="hd">
+        <div class="hd-h"><span class="hd-name">纳指100ETF</span>
+        <span class="hd-tk">QQQ</span>
+        <span class="lean down">偏空</span></div>
+        <div class="hd-meta">4 次提及 · 看多 0 / 看空 1 / 中性 3</div>
+        <div class="op">
+    <div class="op-h"><span class="op-c">NaNa说美股<span class="op-date">·12/22</span></span>
+    <span class="st c-flat">中性/观望·短期</span></div>
+    <div class="op-concl">纳指跌1.08%明显跑输标普与道指，抛售集中于半导体与应用软件、AI交易体感糟糕</div>
+    
+    <div class="op-d">纳指跌1.08%明显跑输标普与道指，抛售集中于半导体与应用软件、AI交易体感糟糕；期货仓位已逐渐回到相对中性水平，缺乏全面看多的仓位结构，短期方向随7300附近资金博弈与明天PCE数据波动。</div>
+    <div class="op-q">「纳指下跌1.08%……纳指明显跑输其他两大指数」</div>
+    <div class="op-tag"><b>催化：</b>PCE数据温和触发空头回补反弹、大型科技公司2027年1月底前重新确认AI资本开支<br><b>风险：</b>AI与半导体抛售延续导致继续跑输、指数回落时部分空头重新建仓压制反弹</div>
+    <div class="op-ts">⏱ <a href="https://www.youtube.com/watch?v=D4IEn5oezsg&amp;t=27s" class="tslink">0:27 回看</a></div>
+    
+  </div><div class="op">
+    <div class="op-h"><span class="op-c">阳光财经<span class="op-date">·12/22</span></span>
+    <span class="st c-down">看空/观望·短期</span></div>
+    <div class="op-concl">纳指跌271.3点（-1.08%），年线得而复失、跌回双重底颈线下方，底部形态不太稳定</div>
+    <div class="op-lv"><span class="lv lv-t">触发 需重新收复年线并站回双重底颈线上方，底部形态方能企稳</span></div>
+    <div class="op-d">纳指跌271.3点（-1.08%），年线得而复失、跌回双重底颈线下方，底部形态不太稳定；当日下跌主要因芯片管制法案等消息面局部冲击，需重新站稳年线与颈线，形态才能转稳。</div>
+    <div class="op-q">「年线得而复失，指数跌回双重底的颈线下方，底部形态不是太稳定。」</div>
+    <div class="op-tag"><b>催化：</b>本轮下跌属消息面导致的局部大跌，其他板块仍小幅上涨、芯片管制法案利空当日集中释放<br><b>风险：</b>年线得而复失、跌回双重底颈线下方，底部形态不太稳定、半导体、硬件、软件齐跌拖累指数</div>
+    <div class="op-ts">⏱ <a href="https://www.youtube.com/watch?v=M0dKQSeyrGQ&amp;t=20s" class="tslink">0:20 回看</a></div>
+    
+  </div><div class="op">
+    <div class="op-h"><span class="op-c">⭐ 视野环球财经<span class="op-date">·12/22</span></span>
+    <span class="st c-flat">中性/观望·短期</span></div>
+    <div class="op-concl">纳指100今日四大指数中最疲软：低开后一路走低、盘中最低跌2.1%，午后反弹仅回到开盘价…</div>
+    <div class="op-lv"><span class="lv lv-t">触发 反弹仅回到开盘价即受阻，趋势性行情需突破前高确认，目前耐心等待</span></div>
+    <div class="op-d">纳指100今日四大指数中最疲软：低开后一路走低、盘中最低跌2.1%，午后反弹仅回到开盘价位置，全天收跌1.3%。圣诞行情前期虽有反弹，但离趋势性突破所需的高点还比较远，需耐心等待。</div>
+    <div class="op-q">「低开后是一路走低，最低下跌2.1%……午后虽然反弹但反弹也只是回到开盘价位置，全天是下跌1.3%。」</div>
+    <div class="op-tag"><b>催化：</b>圣诞节前资金再平衡<br><b>风险：</b>芯片出口管制法案压制科技与半导体权重、反弹乏力仅为技术性回到开盘价</div>
+    <div class="op-ts">⏱ <a href="https://www.youtube.com/watch?v=vdzxXEctjqA&amp;t=26s" class="tslink">0:26 回看</a></div>
+    
+  </div><div class="op">
+    <div class="op-h"><span class="op-c">The Trading Apologist<span class="op-date">·12/22</span></span>
+    <span class="st c-flat">中性/观望·短期</span></div>
+    <div class="op-concl">纳指因科技与工业权重拖累，跌幅大于标普500</div>
+    <div class="op-lv"><span class="lv lv-t">触发 上方200日线与趋势线为关键阻力；回补下方缺口并企稳则有望形成更高低点，跌破缺口则转弱</span></div>
+    <div class="op-d">纳指因科技与工业权重拖累，跌幅大于标普500；上周三-周四缺口位于下方，1小时与4小时超买已开始回撤，隔夜纳指期货仍偏弱，科技股能否企稳决定其能否守住缺口并反弹。</div>
+    <div class="op-q">「在纳斯达克上，那个缺口就在那里……这也是纳指跌幅百分比大于标普500的原因。（On the Nasdaq, that gap is right there... this is also the reason why the Nasdaq was heavier and dropped more percentage wise compared to the S&amp;P 500.）」</div>
+    <div class="op-tag"><b>催化：</b>明日宏观数据若利好有望推动反弹、1小时超卖后或标志更高低点<br><b>风险：</b>科技股（尤其芯片）卖压未散、下方缺口未回补，仍有回踩引力</div>
+    <div class="op-ts">⏱ <a href="https://www.youtube.com/watch?v=x-Zt13KS9ng&amp;t=124s" class="tslink">2:04 回看</a></div>
+    
+  </div>
+      </div><div class="hd">
+        <div class="hd-h"><span class="hd-name">费城半导体ETF</span>
+        <span class="hd-tk">SMH</span>
+        <span class="lean down">偏空</span></div>
+        <div class="hd-meta">5 次提及 · 看多 0 / 看空 2 / 中性 3</div>
+        <div class="op">
+    <div class="op-h"><span class="op-c">NaNa说美股<span class="op-date">·12/22</span></span>
+    <span class="st c-down">看空/观望·短期</span></div>
+    <div class="op-concl">费半跳空低开大跌约4.57%跌破5日均线，短线资金明显撤退</div>
+    <div class="op-lv"><span class="lv lv-s">支撑 <b class="num">8800</b></span><span class="lv lv-t">触发 先观察月均线能否获得支撑；若继续跌破月均线，关注<b class="num">8800</b>附近前期整理区域的承接力度；暂时先不要急着抄底</span></div>
+    <div class="op-d">费半跳空低开大跌约4.57%跌破5日均线，短线资金明显撤退；此次管制经国会立法推进，政策不确定性比2022、2023年两轮更持久，估值面临收入预测与倍数双重下调的双重压力；观察月均线与8800区域承接力度，暂时先不要急着抄底。</div>
+    <div class="op-q">「费城半导体指数今天的表现更加难看，大幅跳空低开，最终下跌约4.57%，跌破5日均线……暂时先不要急着抄底」</div>
+    <div class="op-tag"><b>催化：</b>月均线与8800前期整理区域的承接力度、明天PCE数据温和则空头回补带动短线反弹、MATCH法案签署与实施细则明朗<br><b>风险：</b>政策不确定性可能持续更长时间、收入预测与估值倍数双重下调压力、年末机构锁仓、流动性承接不足，短线资金撤退</div>
+    <div class="op-ts">⏱ <a href="https://www.youtube.com/watch?v=D4IEn5oezsg&amp;t=499s" class="tslink">8:19 回看</a></div>
+    
+  </div><div class="op">
+    <div class="op-h"><span class="op-c">阳光财经<span class="op-date">·12/22</span></span>
+    <span class="st c-flat">中性/观望·短期</span></div>
+    <div class="op-concl">半导体是当日杀跌核心：芯片出口管制法案参众两院通过并写入法律，商务部操作空间变小，对华技…</div>
+    
+    <div class="op-d">半导体是当日杀跌核心：芯片出口管制法案参众两院通过并写入法律，商务部操作空间变小，对华技术封锁长期化；叠加机构预计AI基建投资2027-2028年见顶，板块短期承压，博主未给出方向性结论，观望为主。</div>
+    <div class="op-q">「半导体今天出现较大回调，主要原因是新的芯片出口管制法案通过。」</div>
+    <div class="op-tag"><b>催化：</b>管制法案利空当日集中释放，或有情绪修复窗口、阿斯麦等龙头只要不创新低仍可看技术性反弹<br><b>风险：</b>出口管制规则写入法律、商务部操作空间变小、73%机构预计AI基建投资最迟2028年见顶、评级下调、存储供过于求等利空密集出现</div>
+    <div class="op-ts">⏱ <a href="https://www.youtube.com/watch?v=M0dKQSeyrGQ&amp;t=129s" class="tslink">2:09 回看</a></div>
+    
+  </div><div class="op">
+    <div class="op-h"><span class="op-c">⭐ 视野环球财经<span class="op-date">·12/22</span></span>
+    <span class="st c-down">看空/回避·短期</span></div>
+    <div class="op-concl">受芯片出口管制法案（两院已通过、尚未签字）影响，半导体全天大跌4.6%，表现非常差</div>
+    <div class="op-lv"><span class="lv lv-t">触发 法案签字与许可证流程落地前维持回避，等待出口管制不确定性出清</span></div>
+    <div class="op-d">受芯片出口管制法案（两院已通过、尚未签字）影响，半导体全天大跌4.6%，表现非常差；板块整体仍在歪歪扭扭震荡，法案后续签字与否、许可证发放都存在不确定性，短期承压。</div>
+    <div class="op-q">「受到昨天芯片出口管制法案的影响，今天的半导体表现非常的差，是跌了4.6%。」</div>
+    <div class="op-tag"><b>风险：</b>芯片出口管制法案等待总统签字、流程存在变数、管制杀伤力较大、持续压制板块</div>
+    <div class="op-ts">⏱ <a href="https://www.youtube.com/watch?v=vdzxXEctjqA&amp;t=15s" class="tslink">0:15 回看</a></div>
+    
+  </div><div class="op">
+    <div class="op-h"><span class="op-c">The Trading Apologist<span class="op-date">·12/22</span></span>
+    <span class="st c-flat">中性/观望·短期</span></div>
+    <div class="op-concl">SMH周二跌约4%且隔夜再度下探低点</div>
+    <div class="op-lv"><span class="lv lv-t">触发 回补周四缺口并守住则有望形成更高低点（博主已在此设警报）；跌破缺口则警惕半导体更低低点</span></div>
+    <div class="op-d">SMH周二跌约4%且隔夜再度下探低点；博主此前在缺口回补处设警报，认为回补周四缺口意义重大；1小时已超卖（常标志更高低点），4小时接近支撑，日线仍有上行空间。</div>
+    <div class="op-q">「回补这个周四的缺口就已经对我们大有帮助……是的，1小时已经超卖，1小时超卖往往能标志一个更高低点。（I was looking for this gap here to get filled... Yeah, 1-hour got oversold. So often 1-hour oversold can mark a higher low.）」</div>
+    <div class="op-tag"><b>催化：</b>回补周四缺口后或形成更高低点、1小时超卖后的均值回归反弹<br><b>风险：</b>出口法案若签署，芯片卖压延续、下方还有另一个缺口未回补、若向下跌破，半导体或出现更低低点</div>
+    <div class="op-ts">⏱ <a href="https://www.youtube.com/watch?v=x-Zt13KS9ng&amp;t=876s" class="tslink">14:36 回看</a></div>
+    
+  </div><div class="op">
+    <div class="op-h"><span class="op-c">美投侃新闻<span class="op-date">·12/22</span></span>
+    <span class="st c-flat">中性/观望·短期</span></div>
+    <div class="op-concl">出口管制法案通过令费半为首的芯片股集体重挫，但博主判断法案对龙头增量影响有限，今日下跌更…</div>
+    <div class="op-lv"><span class="lv lv-t">触发 关注商务部<b class="num">60</b>天细则与1月10日中美节点，情绪修复或再承压</span></div>
+    <div class="op-d">出口管制法案通过令费半为首的芯片股集体重挫，但博主判断法案对龙头增量影响有限，今日下跌更多是板块情绪反应，存储环节反而边际受益；关注商务部60天细则与1月10日中美节点。</div>
+    <div class="op-q">「我们认为更多是板块情绪上的反应，实际带来的边际增量影响有限」</div>
+    <div class="op-tag"><b>催化：</b>商务部细则若不严于11月规定，板块情绪有望修复、存储扩产受限支撑存储链定价，带动板块结构性行情<br><b>风险：</b>1月10日中国反制与稀土筹码或再度压制芯片板块、设备限制若荷兰日本跟进不力，全球芯片短缺或加剧并扰动供应链</div>
+    <div class="op-ts">⏱ <a href="https://www.youtube.com/watch?v=YFRH61jUXZg&amp;t=305s" class="tslink">5:05 回看</a></div>
+    
+  </div>
+      </div><div class="hd">
+        <div class="hd-h"><span class="hd-name">英伟达</span>
+        <span class="hd-tk">NVDA</span>
+        <span class="lean down">偏空</span></div>
+        <div class="hd-meta">5 次提及 · 看多 0 / 看空 2 / 中性 3</div>
+        <div class="op">
+    <div class="op-h"><span class="op-c">NaNa说美股<span class="op-date">·12/22</span></span>
+    <span class="st c-flat">中性/持有·中期</span></div>
+    <div class="op-concl">多重利空扎堆：MATCH法案立法化、标普下调评级至AA-、Burry平掉看涨期权、接班机…</div>
+    
+    <div class="op-d">多重利空扎堆：MATCH法案立法化、标普下调评级至AA-、Burry平掉看涨期权、接班机制盘中虚惊。但博主认为GPT-Ada鬼故事混淆效率提升与总需求概念，GPU需求不会等比下降，DeepSeek先例后股价曾快速修复；短期融资能力无根本变化，估值倍数承压，复苏之路需要更多耐心。</div>
+    <div class="op-q">「NVDA股价继续受到多重利空压制……复苏之路需要更多的耐心」</div>
+    <div class="op-tag"><b>催化：</b>未来几个季度大型云计算公司资本开支数据（最重要观察指标）、黄仁勋留任、2027年1月底前大型科技公司重新确认AI资本开支计划、MATCH法案落地细则明朗、中国采购需求释放<br><b>风险：</b>MATCH法案立法化导致收入预测与估值倍数双重下调、GPT-Ada叙事若持续发酵挑战CUDA软件生态溢价、标普下调评级与治理调查不确定性压制估值倍数、Michael Burry清仓并转空的情绪压力</div>
+    <div class="op-ts">⏱ <a href="https://www.youtube.com/watch?v=D4IEn5oezsg&amp;t=145s" class="tslink">2:25 回看</a></div>
+    
+  </div><div class="op">
+    <div class="op-h"><span class="op-c">阳光财经<span class="op-date">·12/22</span></span>
+    <span class="st c-down">看空/观望·短期</span></div>
+    <div class="op-concl">英伟达连遭利空：标普全球下调评级至AA-并推升CDS、融资成本趋升</div>
+    <div class="op-lv"><span class="lv lv-t">触发 若2027年营收增速不及70%，市场或将先用下跌表达失望</span></div>
+    <div class="op-d">英伟达连遭利空：标普全球下调评级至AA-并推升CDS、融资成本趋升；以租代售转重资产，博主预计2027年营收增速或不及70%-75%，市场会用下跌表达失望；OpenAI用AI绕过CUDA更构成长期生态威胁，短期偏空、观望为主。</div>
+    <div class="op-q">「我就觉得奇怪了，英伟达这几个月的坏消息怎么还没完没了呢？」</div>
+    <div class="op-tag"><b>催化：</b>黄仁勋称以租代售将使英伟达成为全球经常性收入最高的公司之一、伯恩斯坦报告认为租赁业务比直接卖芯片带来更高经济效益、AA-仍属投资级债券，融资成本预计只是小幅增加<br><b>风险：</b>标普全球将评级从AA下调至AA-，CDS上涨、违约风险溢价上升、以租代售转重资产，2027年营收增速可能不及克雷斯公布的75%、也不一定能达到黄仁勋离职前说的70%、OpenAI用GPT自主编码绕过CUDA大部分护城河，长期生态壁垒被打开的可能性越来越大</div>
+    <div class="op-ts">⏱ <a href="https://www.youtube.com/watch?v=M0dKQSeyrGQ&amp;t=296s" class="tslink">4:56 回看</a></div>
+    
+  </div><div class="op">
+    <div class="op-h"><span class="op-c">⭐ 视野环球财经<span class="op-date">·12/22</span></span>
+    <span class="st c-flat">中性/观望·中期</span></div>
+    <div class="op-concl">标普全球将评级从AA下调至AA-（原给90天观察期只用27天）、展望负面，现与META同级</div>
+    <div class="op-lv"><span class="lv lv-r">阻力 <b class="num">132</b> / <b class="num">146</b> / <b class="num">150</b></span><span class="lv lv-t">触发 <b class="num">132-150</b>超强压力区未突破前维持震荡判断，突破压力区前不做右侧追涨，长期持有者需更多耐心</span></div>
+    <div class="op-d">标普全球将评级从AA下调至AA-（原给90天观察期只用27天）、展望负面，现与META同级；评级下调对财务和债务担保影响不大，但再次把公司治理推上台面——黄仁勋事件后董事会混乱、不同场合表述前后出入，很多持有人因此不再有信心；叠加AMD、博通竞争激烈。是不是底判断不了，132-150超强压力区未过，上去试探146左右又回落，预计震荡耗时较久，长期持有需要更多耐心。</div>
+    <div class="op-q">「市价是在132到150这个位置，这个是一个超强压力区组，没有过去，上去以后试探最高146左右，然后又下来，过不去……往下慢慢走，在这里慢慢震荡，需要的时间会耗得比较的久。」</div>
+    <div class="op-tag"><b>催化：</b>治理改革若落地可能修复信心、中国订单若放开则利好整个芯片链<br><b>风险：</b>公司治理混乱持续、评级展望负面、AMD/博通等竞争激烈、标普下调评级打击持仓信心</div>
+    <div class="op-ts">⏱ <a href="https://www.youtube.com/watch?v=vdzxXEctjqA&amp;t=840s" class="tslink">14:00 回看</a></div>
+    
+  </div><div class="op">
+    <div class="op-h"><span class="op-c">The Trading Apologist<span class="op-date">·12/22</span></span>
+    <span class="st c-down">看空/观望·短期</span></div>
+    <div class="op-concl">芯片出口法案待特朗普签署：Blackwell对华全面禁售（多数限制原已在列），H200需…</div>
+    <div class="op-lv"><span class="lv lv-t">触发 关注法案签署/否决结果与无人机消息发酵；未突破前逢反弹承压看待</span></div>
+    <div class="op-d">芯片出口法案待特朗普签署：Blackwell对华全面禁售（多数限制原已在列），H200需许可证且每次销售须提前15天通报国会，叠加尾盘无人机消息，周二跌约4%（周一部后曾持平），短期承压。</div>
+    <div class="op-q">「它限制英伟达最先进芯片Blackwell对华销售，完全不能卖到中国……H200只能在获得许可证的前提下卖给中国，且每次销售须提前15天通报国会。（It restricts sales to China of Nvidia's most advanced chips, the Blackwell line... It can only go to China with a license and Congress has to be told 15 days before each sale.）」</div>
+    <div class="op-tag"><b>催化：</b>特朗普签署或否决出口法案（否决或缓解压力）、无人机相关消息的后续影响待消化<br><b>风险：</b>对华销售限制进一步收紧、芯片板块卖压扩散、周一日线图形仍偏重（slightly heavy）</div>
+    <div class="op-ts">⏱ <a href="https://www.youtube.com/watch?v=x-Zt13KS9ng&amp;t=746s" class="tslink">12:26 回看</a></div>
+    
+  </div><div class="op">
+    <div class="op-h"><span class="op-c">美投侃新闻<span class="op-date">·12/22</span></span>
+    <span class="st c-flat">中性/持有·中期</span></div>
+    <div class="op-concl">出口管制法案对英伟达增量影响有限，最关键限制此前已陆续落地，今日下跌更多是板块情绪与标普…</div>
+    <div class="op-lv"><span class="lv lv-t">触发 商务部<b class="num">60</b>天内订的租用算力门槛若不比11月规定更严，法案即无增量压力；1月10日前后中美博弈节点注意波动率</span></div>
+    <div class="op-d">出口管制法案对英伟达增量影响有限，最关键限制此前已陆续落地，今日下跌更多是板块情绪与标普下调评级所致；Ada削弱CUDA护城河、加快对手追赶，但中短期需求比护城河更重要，AI算力市场仍在增长，业绩依然有空间，负面影响整体可控。</div>
+    <div class="op-q">「整体而言我们认为对英伟达来说，法案带来的增量影响并不大，因为最关键的限制在过去一个多月里已经陆续落地和发酵了」</div>
+    <div class="op-tag"><b>催化：</b>AI算力市场持续增长，需求扩大支撑业绩、商务部60天内细则若不严于11月16日的规定，法案即不构成增量压力、Ada用在英伟达自有芯片上优化效果同样明显，双方都有AI时优势仍在CUDA一侧<br><b>风险：</b>标普将信用评级从AA下调至AA-、展望负面，理由是内部控制和高管监督缺陷、CUDA护城河被Ada削弱，客户切换到AMD的成本大幅下降、1月10日中美贸易休战与稀土管制暂停到期，中国反制或推升波动、H200已停止向中国出售，Blackwell级禁售中国存在执行不确定性</div>
+    <div class="op-ts">⏱ <a href="https://www.youtube.com/watch?v=YFRH61jUXZg&amp;t=260s" class="tslink">4:20 回看</a></div>
+    
+  </div>
+      </div><div class="hd">
+        <div class="hd-h"><span class="hd-name">特斯拉</span>
+        <span class="hd-tk">TSLA</span>
+        <span class="lean flat">未明确</span></div>
+        <div class="hd-meta">1 次提及 · 看多 0 / 看空 0 / 中性 1</div>
+        <div class="op">
+    <div class="op-h"><span class="op-c">阳光财经<span class="op-date">·12/22</span></span>
+    <span class="st c-flat">中性/观望·短期</span></div>
+    <div class="op-concl">季末临近，四季度交车数据将成为新年头两天的博弈环节</div>
+    <div class="op-lv"><span class="lv lv-t">触发 关注新年头两天公布的四季度交车数据（市场预测47.7万辆）能否达到预期</span></div>
+    <div class="op-d">季末临近，四季度交车数据将成为新年头两天的博弈环节；11月泛欧注册38,923辆、同比大增70.7%表现强劲，但中国市场预计偏弱，市场预测Q4交车47.7万辆，股价短期震荡、没有大的方向。</div>
+    <div class="op-q">「中国市场预计偏弱，股价嘛就是震荡，没有什么大的方向。」</div>
+    <div class="op-tag"><b>催化：</b>11月泛欧注册38,923辆、同比大增70.7%，市占率从2.1%升至3.4%、新年头两天公布的四季度交车数据成新博弈环节，市场预测47.7万辆<br><b>风险：</b>中国市场预计偏弱、交车数据不及预期或引发波动</div>
+    <div class="op-ts">⏱ <a href="https://www.youtube.com/watch?v=M0dKQSeyrGQ&amp;t=638s" class="tslink">10:38 回看</a></div>
+    
+  </div>
+      </div>
+</div>
+
+<div class="sec" id="s2">
+  <div class="sec-h">🌐 二、大盘情况</div>
+  <p style="margin:0 0 8px;"><span class="tone flat" style="margin-left:0;">中性</span>
+  <span style="font-size:12.5px;color:var(--muted);margin-left:8px;">中性 5</span></p>
+  <div class="op"><div class="op-h"><span class="op-c">视野环球财经</span><span class="st flat">中性</span></div><div class="op-d">受前一日芯片出口管制法案影响，半导体大跌4.6%，纳指100尤其疲软（低开一路走低、盘中最低跌2.1%，午后反弹仅回到开盘价，全天跌1.3%）；道指最抗跌仅微跌0.04%；标普309只成分股上涨、191只下跌，守住7250就算赢。圣诞行情前期虽有反弹，但离趋势性突破所需的点还比较远，只能耐心等待。CTA空头仓位部分回补后仍偏高，7349有小买、7466（接近7500）触发约五六百亿大买盘，被动机械买盘成为抬轿主力。</div></div><div class="op"><div class="op-h"><span class="op-c">NaNa说美股</span><span class="st flat">中性</span></div><div class="op-d">美东2026年12月22日（周二）美股圣诞节前遭遇利空砸盘，打断反弹行情，三大股指集体收跌：标普500跌0.42%、纳指跌1.08%、道指几乎平收，抛售集中在半导体与应用软件板块，纳指明显跑输，AI交易体感糟糕。利空包括：MATCH法案（2026年出口管制现代化法案）众议院331比0通过、OpenAI GPT-Ada被指绕过英伟达软件生态、标普全球下调NVDA评级。博主认为指数跌得不算特别多、板块涨跌互现，标普500下跌尚未破坏整体反弹结构，没有新利空则指数可能慢慢磨上去；但半导体板块需要时间完成技术性修复，明天PCE数据后的利率重新定价可能带来新波动，年末流动性收紧下行情更颠簸。</div></div><div class="op"><div class="op-h"><span class="op-c">阳光财经</span><span class="st flat">中性</span></div><div class="op-d">美东2026年12月22日（周二）市场如惊弓之鸟：标普500跌31.09点（-0.42%），下影线触及年线后反弹，博主认为整体仍有可能继续反弹；纳指跌271.3点（-1.08%），年线得而复失、跌回双重底颈线下方，底部形态不太稳定。当日主要杀芯片，半导体和硬件是下跌的核心板块，软件也跌了不少，但其他板块小幅上涨，说明是消息面导致的局部大跌。触发因素包括芯片出口管制法案获参众两院通过、12月世界大型企业联合会消费者信心指数大幅回落至92.2（低于预期的102）、胡塞武装袭击沙特推动油价反弹至93.68美元/桶；节日临近成交活跃度下降。</div></div><div class="op"><div class="op-h"><span class="op-c">美投侃新闻</span><span class="st flat">中性</span></div><div class="op-d">芯片出口管制法案在众议院以331比0通过并已送至白宫，芯片股集体重挫，费半、DRAM与新兴算力云领跌；大科技涨跌互现，Anthropic领跌、Meta与亚马逊逆势上涨，标普将英伟达评级从AA下调至AA-、展望负面。美债、黄金白银变化不大；受Anthropic密码学研究笔记影响，比特币大涨6.9%突破4.7万美元；中东袭击升级引发供应担忧，WTI原油大涨3.5%。博主认为法案对英伟达增量影响有限、更多是情绪反应，1月10日中美节点前后市场波动率或维持高位。</div></div><div class="op"><div class="op-h"><span class="op-c">The Trading Apologist</span><span class="st flat">中性</span></div><div class="op-d">美东12-22周二：标普与纳指小幅回落、盘中偏中性，尾盘现买盘（似空头回补）。11个板块中9个上涨，仅科技与工业小幅拖累，纳指跌幅大于标普。标普500在200日均线附近遭拒（博主自用55周期均线，50/200死亡交叉早已出现但属滞后信号），仍处上升楔形破位区下方与日线RSI下降趋势线内，下方留有上周三-周四缺口。三条路径：回补缺口、放量站上200日线（分水岭）、或跌破缺口创新低（后者须为更长熊市做准备）。Zweig宽度冲刺处于观察期：12/15时钟启动，周一读数约54-55，需12/30前升至61.5，今日仅48%纽交所个股上涨、读数回落至约53%，需随后五个交易日66-67%上涨，门槛极高。芯片出口法案压制半导体：SMH跌约4%、NVDA跌约4%、AMD跌超5%。加密分化：BTC/ZEC因Anthropic量子研究消息反弹，BTC突破日线RSI下降趋势线，ZEC大涨37-40%但在200日线遭拒。</div></div>
+</div>
+
+<div class="sec" id="s3"><div class="sec-h">📊 三、其他标的共识<span class="sec-sub">倾向口径已修正 · 多空比可视化</span></div><div class="tbl-wrap"><table>
+      <colgroup><col style="width:26%"><col style="width:9%"><col style="width:9%"><col style="width:9%"><col style="width:29%"><col style="width:18%"></colgroup>
+      <thead><tr><th>标的</th><th style="text-align:center">提及</th><th style="text-align:center">看多</th><th style="text-align:center">看空</th><th>多空比</th><th style="text-align:right">倾向</th></tr></thead>
+      <tr><td>VIX恐慌指数 <span class="tk">^VIX</span></td>
+        <td style="text-align:center">1</td>
+        <td style="text-align:center" class="c-up">0</td>
+        <td style="text-align:center" class="c-down">1</td>
+        <td><div class="bar-cell"><div class="bbar"><i class="bd" style="width:100%"></i></div><small>0多/1空</small></div></td>
+        <td style="text-align:right" class="down">偏空</td></tr><tr><td>AMD <span class="tk">AMD</span></td>
+        <td style="text-align:center">3</td>
+        <td style="text-align:center" class="c-up">2</td>
+        <td style="text-align:center" class="c-down">0</td>
+        <td><div class="bar-cell"><div class="bbar"><i class="bu" style="width:67%"></i></div><small>2多/0空/1中性</small></div></td>
+        <td style="text-align:right" class="up">偏多</td></tr><tr><td>博通 <span class="tk">AVGO</span></td>
+        <td style="text-align:center">2</td>
+        <td style="text-align:center" class="c-up">1</td>
+        <td style="text-align:center" class="c-down">0</td>
+        <td><div class="bar-cell"><div class="bbar"><i class="bu" style="width:50%"></i></div><small>1多/0空/1中性</small></div></td>
+        <td style="text-align:right" class="up">偏多</td></tr><tr><td>美光 <span class="tk">MU</span></td>
+        <td style="text-align:center">3</td>
+        <td style="text-align:center" class="c-up">1</td>
+        <td style="text-align:center" class="c-down">0</td>
+        <td><div class="bar-cell"><div class="bbar"><i class="bu" style="width:33%"></i></div><small>1多/0空/2中性</small></div></td>
+        <td style="text-align:right" class="up">偏多</td></tr><tr><td>闪迪 <span class="tk">SNDK</span></td>
+        <td style="text-align:center">2</td>
+        <td style="text-align:center" class="c-up">0</td>
+        <td style="text-align:center" class="c-down">2</td>
+        <td><div class="bar-cell"><div class="bbar"><i class="bd" style="width:100%"></i></div><small>0多/2空</small></div></td>
+        <td style="text-align:right" class="down">偏空</td></tr><tr><td>Coherent（高意） <span class="tk">COHR</span></td>
+        <td style="text-align:center">1</td>
+        <td style="text-align:center" class="c-up">0</td>
+        <td style="text-align:center" class="c-down">1</td>
+        <td><div class="bar-cell"><div class="bbar"><i class="bd" style="width:100%"></i></div><small>0多/1空</small></div></td>
+        <td style="text-align:right" class="down">偏空</td></tr>
+    </table></div>
+    <div class="tbl-note">ℹ️ <b>倾向口径</b>：仅统计明确的看多/看空观点取多数，中性观点不计入，无任何明确观点标「未明确」。</div></div>
+
+<div class="sec" id="s4">
+  <div class="sec-h">🎬 四、各博主视频要点<span class="sec-sub">要点已拆条 · 与「大盘情况」去重</span></div>
+  <div class="hd hd-key">
+        <div class="hd-h"><span class="hd-name">⭐ 视野环球财经</span><span class="hd-tk">12/22</span><span class="st flat">中性</span></div>
+        <div class="op-title">美股 美国家庭，抄底现金不多！标普下调NVDA信用评级！INTC、AVGO、AMZN！CTA更新！</div>
+        <div class="op-brief">本期主旨：受前一日芯片出口管制法案影响，半导体大跌4.6%，纳指100尤其疲软（低开一路走低、盘中最低跌2.1%，午后反弹仅回到开盘价，全天跌1.3%）；道指最抗跌仅微跌0.04%；标普309只成分股上涨、191只下跌，守住7250就算赢。（完整观点见「大盘情况」）</div>
+        <div class="op-tag"><b>宏观：</b>12月消费者信心指数大跌10.2点至92.2（预期102、前值103.3），几乎抹去11月全部涨幅：现状指数跌11.4至119.9，预期指数跌9.2至73.8——跌破80的历史衰退风险线（但不可作唯一衰退指标）；下跌归因于股市下跌、美联储加息信号、持续通胀与就业放缓，通胀已传导至生活其他方面；未来一年通胀预期连续三个月回落仍处5.4%高位，消费者普遍预计利率将进一步上升。美联储金融资产报告：股票占美国家庭金融资产49%创峰值（2000年泡沫峰值39%、2021年41%），70岁以上家庭持股占比38.3%历史新高、55岁以上合计占77%，40岁以下人群仅约4.4%；现金占金融资产仅13%，为1952年以来次低（仅2000年前后更低）；家庭持股总价值74.9万亿美元对现金约20万亿美元，约每3.75美元股票配1美元现金——散户家庭已大量持股、能用于抄底的现金已不多，若股市大幅下跌家庭损失将相当大，股市对美国消费与金融环境极其重要。</div>
+        <div class="op-tag"><b>热点：</b>半导体（出口管制法案压制，大跌4.6%）、航天科技（星舰一日双回收里程碑，远期太空数据中心）</div>
+        <div class="op-tag"><b>要点：</b></div><ul class="pts"><li>12月消费者信心指数<b class="num">92.2</b>远逊预期，预期指数<b class="num">73.8</b>跌破<b class="num">80</b>衰退风险线，通胀预期5.4%仍处高位且消费者预期利率继续上升</li><li>美联储报告：股票占美国家庭金融资产49%创历史峰值，现金占比13%为1952年以来次低，74.9万亿美元股票对20万亿现金（约<b class="num">3.75</b>:<b class="num">1</b>），散户抄底弹药不足</li><li>标普全球将英伟达评级从AA下调至AA-、展望负面，与META同级；原<b class="num">90</b>天观察期只用了<b class="num">27</b>天，公司治理（黄仁勋事件后董事会混乱、对外表述前后出入）仍是核心悬念</li><li>英特尔据称在中国获得超200亿美元AI芯片采购承诺，拟以Crescent Island替代英伟达RTX Pro <b class="num">5500</b>；博主质疑：出口管制法案刚过两院（尚未签字），若英特尔能发货则英伟达、AMD也应能发，能否兑现取决于美国出口许可与中国进口许可</li><li>CTA更新：<b class="num">7349</b>触发小买（至少不砸盘），<b class="num">7466</b>（接近<b class="num">7500</b>）触发约五六百亿大买盘；当前市场缺主动买盘，需靠CTA等被动机械买盘抬轿才能看到信心回归</li><li>标普守住<b class="num">7250</b>就算赢；圣诞前若能推上<b class="num">7500</b>上方是大惊喜；明天（周三）关注PCE能否给圣诞前定性走势，<b class="num">24</b>号半天交易（提前至下午<b class="num">1</b>点收盘）不更新</li><li>最近行情不适合期权投机：大股票波动狭窄、想走得快不容易，正股稍好（不受时间限制）</li></ul>
+      </div><div class="hd">
+        <div class="hd-h"><span class="hd-name">NaNa说美股</span><span class="hd-tk">12/22</span><span class="st flat">中性</span></div>
+        <div class="op-title">节假日也不能放松对精神病院的管理！NaNa说美股(2026.12.22)</div>
+        <div class="op-brief">本期主旨：美东2026年12月22日（周二）美股圣诞节前遭遇利空砸盘，打断反弹行情，三大股指集体收跌：标普500跌0.42%、纳指跌1.08%、道指几乎平收，抛售集中在半导体与应用软件板块，纳指明显跑输，AI交易体感糟糕。（完整观点见「大盘情况」）</div>
+        <div class="op-tag"><b>宏观：</b>博主重点分析MATCH法案：美国众议院以331比0通过《2026年出口管制现代化法案》，接下来提交川普签署，部分条款涉及与荷兰、日本等盟友的政府协调。政策风险最麻烦之处在于难以量化——若出口审批、售后服务和第三国转运规则都可能变化，机构必须提高风险折价，对高估值半导体公司足以引发估值压缩；中国表达强烈不满，欧洲担忧美国将国内管制延伸至盟友企业，可能成为美欧、美中贸易新摩擦点。此次与前两轮出口管制（2022年10月7日、2023年10月17日）的最大区别是政策经国会立法推进，未来放松难度更大。宏观层面明天公布PCE数据，市场对利率重新定价或带来新波动；临近年末机构锁定年度仓位、缺乏流动性承接，波动率被压制，美股很难再现11月式暴跌。Dan Ives认为科技股若要在2027年2月至3月前后走出调整，需满足黄仁勋留任、大型科技公司2027年1月底前重新确认AI资本开支、监管不严重阻碍数据中心建设三条件，并承认资本开支可能在2027年见顶（比此前预期提前一年）。</div>
+        <div class="op-tag"><b>热点：</b>半导体（政策利空集中抛售）、光通信（COHR暴跌12.6%）、存储/NAND（MU、SNDK领跌）、应用软件（抛售集中方向）、AI算力链（AMD、博通全线走低）、网络安全（遭Michael Burry加码做空）</div>
+        <div class="op-tag"><b>要点：</b></div><ul class="pts"><li>MATCH法案众议院<b class="num">331</b>比<b class="num">0</b>通过、待川普签署：出口管制由行政规则升级为国会立法，机构需提高风险折价，高估值半导体面临收入预测与估值倍数双重下调压力</li><li>SemiAnalysis披露OpenAI GPT-Ada可绕过英伟达软件生态壁垒、AMD MI<b class="num">355</b>X反超GB<b class="num">300</b> NVL<b class="num">72</b>；博主认为其故意混淆软件效率提升与总算力需求概念，GPU需求不会等比减少，DeepSeek先例后股价曾快速修复</li><li>标普全球将英伟达长期发行人评级从AA下调至AA-（展望负面）；Michael Burry平掉NVDA看涨期权并加码做空PANW与CrowdStrike</li><li>黄仁勋透露与董事会制定紧急接班机制，盘中股价一度受冲击，后证实为应急管理安排、虚惊一场</li><li>费城半导体指数跳空低开大跌约4.57%跌破5日均线，短线资金明显撤退，观察月均线与<b class="num">8800</b>附近承接力度，暂不急于抄底</li><li>标普<b class="num">500</b>反弹结构未破坏：<b class="num">7200-7270</b>为关键支撑区，突破<b class="num">7455</b>完成潜在双底（需颈线确认），站稳<b class="num">7500</b>中期趋势才从偏弱转向中性，<b class="num">7300</b>附近资金博弈决定短期方向</li><li>花旗仓位分析：标普期货本轮反弹已现约160亿美元空头回补，但整体仓位仍明显偏空，纳指仓位趋于中性，反弹部分来自空头回补而非机构建长期多头</li><li>Dan Ives：当前调整是科技牛市中的重大增长恐慌，其团队11月已发现大型科技公司资本开支可能2027年见顶、比预期提前一年，自认低估抛售严重程度</li><li>英特尔获中国三大厂Crescent Island采购承诺（超200万颗、潜在金额约200亿美元），但MATCH法案下出口与客户审查仍存不确定性</li><li>明天PCE数据公布后市场对利率重新定价可能带来新波动；若数据温和，美股将出现空头回补和短线反弹</li></ul>
+      </div><div class="hd">
+        <div class="hd-h"><span class="hd-name">阳光财经</span><span class="hd-tk">12/22</span><span class="st flat">中性</span></div>
+        <div class="op-title">美股：市场如惊弓之鸟。【2026-12-22】</div>
+        <div class="op-brief">本期主旨：美东2026年12月22日（周二）市场如惊弓之鸟：标普500跌31.09点（-0.42%），下影线触及年线后反弹，博主认为整体仍有可能继续反弹；纳指跌271.3点（-1.08%），年线得而复失、跌回双重底颈线下方，底部形态不太稳定。（完整观点见「大盘情况」）</div>
+        <div class="op-tag"><b>宏观：</b>宏观面偏谨慎：①世界大型企业联合会12月消费者信心指数回落10.2点至92.2，低于预期102，年收入7.5万至15万美元家庭信心降幅最大，仅48%受访者预计未来12个月股市上涨，为3月以来最低；②胡塞武装袭击沙特阿美、天然气处理厂及吉赞港，油价反弹至93.68美元/桶、居高不下，油价是美联储确定的三大通胀因素之一；③芯片出口管制从商务部行政操作升格为国会立法，两党对华技术封锁空前一致，商务部操作空间变小；④巴克莱调查288家机构投资者：73%预计AI基建投资最迟2028年见顶，70%认为2028年实际支出将低于华尔街预期的约1.6万亿美元，41%最担心AI需求不及预期或难以变现；⑤行业报告预计2027年内存由供不应求迎来拐点，DRAM有望轻微供过于求、NAND转小幅供过于求。</div>
+        <div class="op-tag"><b>热点：</b>半导体（芯片出口管制法案冲击、当日领跌）、AI算力硬件、软件、存储芯片（NAND/DRAM）、电动车（特斯拉四季度交车数据博弈）、能源（油价反弹）</div>
+        <div class="op-tag"><b>要点：</b></div><ul class="pts"><li>标普下影线触年线后反弹，整体仍有可能继续反弹；纳指年线得而复失、跌回双重底颈线下方，底部形态不太稳定。</li><li>芯片出口管制法案参众两院通过并写入法律，商务部操作空间变小，两党对华技术封锁空前一致，涉及算力参数、海外子公司、数据中心审查、设备维修许可、盟国<b class="num">150</b>天内对齐标准等内容。</li><li>英伟达连遭利空：标普全球将其评级从AA下调至AA-，CDS上涨、融资成本趋升；OpenAI用AI自行编码绕过CUDA大部分软件护城河，构成长期生态威胁；以租代售转重资产，2027年营收增速或不及70%-75%。</li><li>巴克莱调查<b class="num">288</b>家机构：73%预计AI基建投资最迟2028年见顶、超三分之一认为2027年底达峰；70%认为2028年实际支出低于预期，41%最担心AI服务需求难以变现。</li><li>存储拐点预警：2027年DRAM有望轻微供过于求、消费级价格或年末回落；NAND转小幅供过于求、合约价或自2027年上半年起下行——纯NAND的闪迪受冲击更大，美光因HBM供数据中心相对占优。</li><li>特斯拉四季度交车数据成新年头两天博弈点：11月泛欧注册<b class="num">38</b>,<b class="num">923</b>辆、同比大增70.7%，市占率从2.1%升至3.4%；市场预测Q4交车47.7万辆，但中国市场预计偏弱，股价震荡无大方向。</li><li>Anthropic（ANT）纳入纳指<b class="num">100</b>后连续两日下跌、成交额排第三：Claude企业级市场份额55%领先，但股价已把未来几年增长预期全部定价，被动资金买完暂不再买；科技巨头市值1-5万亿美元参照下，今年上市新贵市值2万亿美元上下，实在不便宜。</li><li>博主自述IBKR公开账户17.8万美元，今年KPI约-15%板上钉钉，反思大行情来时没及时上车、上车时行情已结束的节奏问题。</li></ul>
+      </div><div class="hd">
+        <div class="hd-h"><span class="hd-name">美投侃新闻</span><span class="hd-tk">12/22</span><span class="st flat">中性</span></div>
+        <div class="op-title">Chip War Escalates! Is CUDA No Longer Invincible? Are Space Data Centers Near? Did ANT Save Crypt...</div>
+        <div class="op-brief">本期主旨：芯片出口管制法案在众议院以331比0通过并已送至白宫，芯片股集体重挫，费半、DRAM与新兴算力云领跌；大科技涨跌互现，Anthropic领跌、Meta与亚马逊逆势上涨，标普将英伟达评级从AA下调至AA-、展望负面。（完整观点见「大盘情况」）</div>
+        <div class="op-tag"><b>宏观：</b>博主认为2026出口管制现代化法案是两党高度共识的产物，核心有三：收紧中国获取AI算力的渠道（含云端租用）、收紧芯片设备供应（要求荷兰日本跟进）、把具体尺度交给商务部，最早签署后60天看细则力度；众议院331比0、参议院一致通过，川普大概率签字。下一个短期风险是中美关系：1月10日贸易休战与中国稀土出口管制暂停同日到期，法案落地后中国反制是大概率事件，稀土可能再度成为筹码，1月10日前后市场波动率或维持高位。中东局势升级推升油价。</div>
+        <div class="op-tag"><b>热点：</b>半导体（出口管制）、半导体存储、AI算力/数据中心、加密货币、航天/太空数据中心、能源（原油）</div>
+        <div class="op-tag"><b>要点：</b></div><ul class="pts"><li>众议院<b class="num">331</b>比<b class="num">0</b>通过<b class="num">2026</b>出口管制现代化法案：Blackwell级芯片禁售中国、H<b class="num">200</b>逐次申请许可，罚款上限提至交易金额四倍、追溯期延至10年，荷兰日本须在<b class="num">150</b>天内跟进限制</li><li>法案对英伟达增量影响有限（关键限制此前已落地），今日下跌更多是情绪与标普下调评级；对SK海力士、三星、美光属边际利好，美光受益最直接</li><li>OpenAI的Ada使AMD MI<b class="num">355</b>X每美元性能达英伟达GB<b class="num">300</b>公开最好成绩的2倍（MI<b class="num">355</b>X每小时<b class="num">1.5</b>美元 vs GB<b class="num">300</b> <b class="num">2.3</b>美元），CUDA护城河被削弱，但博主认为需求比护城河更重要、影响整体可控</li><li>星舰第<b class="num">16</b>次试飞首次同时回收两级火箭，<b class="num">8</b>步技术验证已完成<b class="num">6</b>步，进度快于预期；商业部署预计明年下半年至2028年，市场更关注算力租赁价格与融资成本</li><li>Anthropic公开Claude密码学研究笔记，比特币大涨6.9%突破4.7万美元、Zcash一度涨超20%；抗量子升级难点在社区协调而非技术，长期不必过忧</li><li>耐克终止与杜兰特19年合作，顶级球星接连流失动摇签名鞋溢价模式，利润率与估值承压、难回巅峰</li><li>标普下调英伟达评级至AA-（负面）；1月10日中美贸易休战与稀土管制暂停到期为短期最大波动源</li></ul>
+      </div><div class="hd">
+        <div class="hd-h"><span class="hd-name">The Trading Apologist</span><span class="hd-tk">12/22</span><span class="st flat">中性</span></div>
+        <div class="op-title">Stocks Rejected at a Key Moving Average, and the Pre-Election Year Stat Everyone Quotes Has a Catch</div>
+        <div class="op-brief">本期主旨：美东12-22周二：标普与纳指小幅回落、盘中偏中性，尾盘现买盘（似空头回补）。（完整观点见「大盘情况」）</div>
+        <div class="op-tag"><b>宏观：</b>①芯片出口法案（转写称MATCH法案）已过国会待特朗普签署：Blackwell对华全面禁售，设备商服务在华已装机台也需许可证，商务部90天内列出关键设备清单，荷兰/日本150天内跟进否则美方规则适用于其设备；②明日东部8:30公布核心PCE、最终GDP与初请失业金：数据偏热则市场或回补缺口筑更高低点，数据利好则有望推过200日线；③大选前年统计需辨析：近24次中19次上涨、平均14%，但非第二届任期为17.1%（18次中15次），第二届任期仅4.6%（6次中4次，靠1999年克林顿平衡预算拉高）——明年是第二届大选前年，不宜盲目套用看多统计；④AI重塑格局但适应与建设期道路颠簸，明年板块未必延续，软件、机器人与自动化或成AI交易下一主题；⑤10年期美债收益率守在55周期均线下方，突破则上行构成逆风；美元在阻力位停滞；油价小幅突破上行；周四为半日交易日（东部13:00收盘）。</div>
+        <div class="op-tag"><b>热点：</b>半导体设备（对华出口新规承压）、软件（AI适应期潜在受益方向）、机器人与自动化（AI交易潜在下一主题）、加密货币（BTC/ZEC量子韧性题材反弹）</div>
+        <div class="op-tag"><b>要点：</b></div><ul class="pts"><li>标普<b class="num">500</b>在200日均线遭拒，200日线是「生死线」：站回并翻成支撑则看涨，跌破缺口创更低低点则须为更长熊市做准备</li><li>博主自用<b class="num">55</b>周期均线替代<b class="num">50</b>：<b class="num">50</b>/<b class="num">200</b>死亡交叉早已出现但常为滞后信号，<b class="num">55</b>/<b class="num">200</b>尚未发生空头交叉</li><li>Zweig宽度冲刺：读数须从<b class="num">40</b>下方冲上<b class="num">61.5</b>，时钟<b class="num">12</b>/<b class="num">15</b>启动、<b class="num">12</b>/<b class="num">30</b>截止；今日读数回落至约53%，需随后五日66-67%个股上涨，门槛极高，若回补缺口再上攻则大概率无法触发</li><li>大选前年统计有陷阱：第二届任期内平均仅4.6%，非第二届为17.1%，明年属第二届，勿被14%的整体均值误导</li><li>芯片出口法案冲击设备商：Lam/KLA/应用材料对华销售占25-35%，周一部后齐跌3-4%而英伟达持平，周二卖压扩散至全芯片板块</li><li>Anthropic上周纳入指数的被迫买盘结束后转入获利回吐，跌破趋势线看<b class="num">115</b>区域，是近几日很好的做空标的</li><li>ZEC受Anthropic量子韧性研究（GitHub超<b class="num">100</b>篇报告，Zcash隐私交易居首、比特币提案亦靠前）提振大涨37-40%，但在200日线遭拒，<b class="num">670-700</b>为关键支撑区</li><li>博主在阻力下方不激进建仓，仍保留对冲头寸，未来几个交易日的反应将决定方向</li></ul>
+      </div>
+</div>
+
+<div class="sec" id="s5"><div class="sec-h">🎯 五、关键价位一览<span class="sec-sub">44 条价位 · 已按标的分组</span></div><div class="grp">
+      <div class="grp-h"><b>标普500ETF</b>⭐ <span class="tk">SPY</span><span class="grp-n">5 位博主</span></div>
+      <div class="axis-wrap"><div class="axis">
+      <div class="ax-line"></div>
+      
+      <div class="ax-pt nw b" style="left:45.16%"><i></i><span><b>7318.07</b>现价</span></div>
+      <div class="ax-pt s t" style="left:6.9%"><i></i><span><b>7200</b>NaNa说美股·支撑</span></div><div class="ax-pt s t" style="left:23.1%"><i></i><span><b>7250</b>视野环球财经·支撑</span></div><div class="ax-pt r t" style="left:89.54%"><i></i><span><b>7455</b>NaNa说美股·阻力</span></div><div class="ax-pt r t2" style="left:93.1%"><i></i><span><b>7466</b>视野环球财经·阻力</span></div>
+    </div></div>
+    <div class="ax-cap">● 绿=支撑 红=阻力 橙=目标/买点 ◆=现价 · 点位来自各博主结构化价位字段，悬停语义见下方分组明细。</div>
+      <div class="grp-row"><span class="g-b">NaNa说美股</span>
+    <div class="g-p"><span class="gk">支撑</span> <b class="num">7200</b> / <b class="num">7270</b> · <span class="gk">阻力</span> <b class="num">7455</b> / <b class="num">7500</b> · <span class="gk">触发</span> 回踩<b class="num">7200-7270</b>区域不跌破，反弹结构仍有机会延续；突破<b class="num">7455</b>点并经颈线突破确认完成潜在双底；站稳<b class="num">7500</b>点则中期趋势从偏弱转向中性；短期方向更多取决于关键价位<b class="num">7300</b>附近的资金博弈</div>
+    <a class="g-t tslink" href="https://www.youtube.com/watch?v=D4IEn5oezsg&amp;t=654s">10:54</a></div><div class="grp-row"><span class="g-b">阳光财经</span>
+    <div class="g-p"><span class="gk">触发</span> 下影线触及年线后反弹，只要守住年线，整体仍有可能继续反弹</div>
+    <a class="g-t tslink" href="https://www.youtube.com/watch?v=M0dKQSeyrGQ&amp;t=9s">0:09</a></div><div class="grp-row"><span class="g-b">⭐ 视野环球财经</span>
+    <div class="g-p"><span class="gk">支撑</span> <b class="num">7250</b> · <span class="gk">阻力</span> <b class="num">7466</b> / <b class="num">7500</b> · <span class="gk">触发</span> <b class="num">7349</b>触发CTA小买（至少不砸盘）；<b class="num">7466</b>（接近<b class="num">7500</b>）触发约五六百亿CTA大买盘；若CTA加速买进助市场推上<b class="num">753</b>（SPY突破位）上方是好消息；圣诞前站上<b class="num">7500</b>为大惊喜</div>
+    <a class="g-t tslink" href="https://www.youtube.com/watch?v=vdzxXEctjqA&amp;t=1505s">25:05</a></div><div class="grp-row"><span class="g-b">The Trading Apologist</span>
+    <div class="g-p"><span class="gk">触发</span> 站上200日线并翻回支撑则确认看涨突破；若回补缺口后再攻则Zweig冲刺大概率无法触发；跌破缺口并创更低低点则转向熊市防御</div>
+    <a class="g-t tslink" href="https://www.youtube.com/watch?v=x-Zt13KS9ng&amp;t=106s">1:46</a></div><div class="grp-row"><span class="g-b">美投侃新闻</span>
+    <div class="g-p"><span class="gk">触发</span> 1月10日前后若中国反制升级或稀土管制恢复，警惕波动率走高</div>
+    <a class="g-t tslink" href="https://www.youtube.com/watch?v=YFRH61jUXZg&amp;t=387s">6:27</a></div>
+    </div><div class="grp">
+      <div class="grp-h"><b>英伟达</b>⭐ <span class="tk">NVDA</span><span class="grp-n">4 位博主</span></div>
+      
+      <div class="grp-row"><span class="g-b">阳光财经</span>
+    <div class="g-p"><span class="gk">触发</span> 若2027年营收增速不及70%，市场或将先用下跌表达失望</div>
+    <a class="g-t tslink" href="https://www.youtube.com/watch?v=M0dKQSeyrGQ&amp;t=296s">4:56</a></div><div class="grp-row"><span class="g-b">⭐ 视野环球财经</span>
+    <div class="g-p"><span class="gk">阻力</span> <b class="num">132</b> / <b class="num">146</b> / <b class="num">150</b> · <span class="gk">触发</span> <b class="num">132-150</b>超强压力区未突破前维持震荡判断，突破压力区前不做右侧追涨，长期持有者需更多耐心</div>
+    <a class="g-t tslink" href="https://www.youtube.com/watch?v=vdzxXEctjqA&amp;t=840s">14:00</a></div><div class="grp-row"><span class="g-b">The Trading Apologist</span>
+    <div class="g-p"><span class="gk">触发</span> 关注法案签署/否决结果与无人机消息发酵；未突破前逢反弹承压看待</div>
+    <a class="g-t tslink" href="https://www.youtube.com/watch?v=x-Zt13KS9ng&amp;t=746s">12:26</a></div><div class="grp-row"><span class="g-b">美投侃新闻</span>
+    <div class="g-p"><span class="gk">触发</span> 商务部<b class="num">60</b>天内订的租用算力门槛若不比11月规定更严，法案即无增量压力；1月10日前后中美博弈节点注意波动率</div>
+    <a class="g-t tslink" href="https://www.youtube.com/watch?v=YFRH61jUXZg&amp;t=260s">4:20</a></div>
+    </div><div class="grp">
+      <div class="grp-h"><b>费城半导体ETF</b>⭐ <span class="tk">SMH</span><span class="grp-n">4 位博主</span></div>
+      
+      <div class="grp-row"><span class="g-b">NaNa说美股</span>
+    <div class="g-p"><span class="gk">支撑</span> <b class="num">8800</b> · <span class="gk">触发</span> 先观察月均线能否获得支撑；若继续跌破月均线，关注<b class="num">8800</b>附近前期整理区域的承接力度；暂时先不要急着抄底</div>
+    <a class="g-t tslink" href="https://www.youtube.com/watch?v=D4IEn5oezsg&amp;t=499s">8:19</a></div><div class="grp-row"><span class="g-b">⭐ 视野环球财经</span>
+    <div class="g-p"><span class="gk">触发</span> 法案签字与许可证流程落地前维持回避，等待出口管制不确定性出清</div>
+    <a class="g-t tslink" href="https://www.youtube.com/watch?v=vdzxXEctjqA&amp;t=15s">0:15</a></div><div class="grp-row"><span class="g-b">The Trading Apologist</span>
+    <div class="g-p"><span class="gk">触发</span> 回补周四缺口并守住则有望形成更高低点（博主已在此设警报）；跌破缺口则警惕半导体更低低点</div>
+    <a class="g-t tslink" href="https://www.youtube.com/watch?v=x-Zt13KS9ng&amp;t=876s">14:36</a></div><div class="grp-row"><span class="g-b">美投侃新闻</span>
+    <div class="g-p"><span class="gk">触发</span> 关注商务部<b class="num">60</b>天细则与1月10日中美节点，情绪修复或再承压</div>
+    <a class="g-t tslink" href="https://www.youtube.com/watch?v=YFRH61jUXZg&amp;t=305s">5:05</a></div>
+    </div><div class="grp">
+      <div class="grp-h"><b>纳指100ETF</b>⭐ <span class="tk">QQQ</span><span class="grp-n">3 位博主</span></div>
+      
+      <div class="grp-row"><span class="g-b">阳光财经</span>
+    <div class="g-p"><span class="gk">触发</span> 需重新收复年线并站回双重底颈线上方，底部形态方能企稳</div>
+    <a class="g-t tslink" href="https://www.youtube.com/watch?v=M0dKQSeyrGQ&amp;t=20s">0:20</a></div><div class="grp-row"><span class="g-b">⭐ 视野环球财经</span>
+    <div class="g-p"><span class="gk">触发</span> 反弹仅回到开盘价即受阻，趋势性行情需突破前高确认，目前耐心等待</div>
+    <a class="g-t tslink" href="https://www.youtube.com/watch?v=vdzxXEctjqA&amp;t=26s">0:26</a></div><div class="grp-row"><span class="g-b">The Trading Apologist</span>
+    <div class="g-p"><span class="gk">触发</span> 上方200日线与趋势线为关键阻力；回补下方缺口并企稳则有望形成更高低点，跌破缺口则转弱</div>
+    <a class="g-t tslink" href="https://www.youtube.com/watch?v=x-Zt13KS9ng&amp;t=124s">2:04</a></div>
+    </div><div class="grp">
+      <div class="grp-h"><b>特斯拉</b>⭐ <span class="tk">TSLA</span><span class="grp-n">1 位博主</span></div>
+      
+      <div class="grp-row"><span class="g-b">阳光财经</span>
+    <div class="g-p"><span class="gk">触发</span> 关注新年头两天公布的四季度交车数据（市场预测47.7万辆）能否达到预期</div>
+    <a class="g-t tslink" href="https://www.youtube.com/watch?v=M0dKQSeyrGQ&amp;t=638s">10:38</a></div>
+    </div><div class="grp">
+      <div class="grp-h"><b>AMD</b> <span class="tk">AMD</span><span class="grp-n">2 位博主</span></div>
+      
+      <div class="grp-row"><span class="g-b">The Trading Apologist</span>
+    <div class="g-p"><span class="gk">触发</span> 200日线回测成功且更高摆动高点守住则看涨；跌破该摆动高点则离场/失效</div>
+    <a class="g-t tslink" href="https://www.youtube.com/watch?v=x-Zt13KS9ng&amp;t=1275s">21:15</a></div><div class="grp-row"><span class="g-b">美投侃新闻</span>
+    <div class="g-p"><span class="gk">触发</span> 关注Ada优化在AMD生态的实际部署与客户切换案例落地</div>
+    <a class="g-t tslink" href="https://www.youtube.com/watch?v=YFRH61jUXZg&amp;t=455s">7:35</a></div>
+    </div><div class="grp">
+      <div class="grp-h"><b>美光</b> <span class="tk">MU</span><span class="grp-n">2 位博主</span></div>
+      
+      <div class="grp-row"><span class="g-b">阳光财经</span>
+    <div class="g-p"><span class="gk">触发</span> 走势大不如前，需观察反弹能否重新转强再定加减仓</div>
+    <a class="g-t tslink" href="https://www.youtube.com/watch?v=M0dKQSeyrGQ&amp;t=613s">10:13</a></div><div class="grp-row"><span class="g-b">美投侃新闻</span>
+    <div class="g-p"><span class="gk">触发</span> 关注商务部<b class="num">60</b>天内设备清单与维修许可细则落地，以及中国扩产放缓信号</div>
+    <a class="g-t tslink" href="https://www.youtube.com/watch?v=YFRH61jUXZg&amp;t=339s">5:39</a></div>
+    </div><div class="grp">
+      <div class="grp-h"><b>阿斯麦</b> <span class="tk">ASML</span><span class="grp-n">2 位博主</span></div>
+      
+      <div class="grp-row"><span class="g-b">阳光财经</span>
+    <div class="g-p"><span class="gk">触发</span> 只要不创新低、不形成新的下降趋势，就还可以继续看反弹</div>
+    <a class="g-t tslink" href="https://www.youtube.com/watch?v=M0dKQSeyrGQ&amp;t=286s">4:46</a></div><div class="grp-row"><span class="g-b">The Trading Apologist</span>
+    <div class="g-p"><span class="gk">支撑</span> <b class="num">1300</b> · <span class="gk">触发</span> <b class="num">1300</b>附近观察能否成支撑；博主当下回避不介入，周线充分超卖前不作买点</div>
+    <a class="g-t tslink" href="https://www.youtube.com/watch?v=x-Zt13KS9ng&amp;t=1115s">18:35</a></div>
+    </div><div class="grp">
+      <div class="grp-h"><b>Anthropic</b> <span class="tk">ANT</span><span class="grp-n">2 位博主</span></div>
+      
+      <div class="grp-row"><span class="g-b">阳光财经</span>
+    <div class="g-p"><span class="gk">触发</span> 纳指<b class="num">100</b>被动资金本次买入结束后暂时不再买入，短期缺乏增量资金</div>
+    <a class="g-t tslink" href="https://www.youtube.com/watch?v=M0dKQSeyrGQ&amp;t=681s">11:21</a></div><div class="grp-row"><span class="g-b">The Trading Apologist</span>
+    <div class="g-p"><span class="gk">触发</span> 趋势线跌破后看<b class="num">115</b>区域，明日或再走低；到「有意思的价位」寻得均衡后不宜再无限期做空 · <span class="gk">目标</span> <b class="num">115</b> · <span class="gk">触发</span> …利回吐并跌破<b class="num">1</b>小时趋势线</div>
+    <a class="g-t tslink" href="https://www.youtube.com/watch?v=x-Zt13KS9ng&amp;t=942s">15:42</a></div>
+    </div><div class="grp">
+      <div class="grp-h"><b>SpaceX</b> <span class="tk">SPCX</span><span class="grp-n">2 位博主</span></div>
+      
+      <div class="grp-row"><span class="g-b">⭐ 视野环球财经</span>
+    <div class="g-p"><span class="gk">触发</span> 远期跟踪xAI商业化进展与近地轨道数据中心落地节奏，近期无业绩兑现不做短线</div>
+    <a class="g-t tslink" href="https://www.youtube.com/watch?v=vdzxXEctjqA&amp;t=1218s">20:18</a></div><div class="grp-row"><span class="g-b">美投侃新闻</span>
+    <div class="g-p"><span class="gk">触发</span> 关注明年上半年上级飞船首次复飞是否兑现及每周一飞进度；短期重点仍在AI与算力主线</div>
+    <a class="g-t tslink" href="https://www.youtube.com/watch?v=YFRH61jUXZg&amp;t=832s">13:52</a></div>
+    </div><div class="grp">
+      <div class="grp-h"><b>比特币</b> <span class="tk">BTC</span><span class="grp-n">2 位博主</span></div>
+      
+      <div class="grp-row"><span class="g-b">The Trading Apologist</span>
+    <div class="g-p"><span class="gk">支撑</span> <b class="num">46500</b> · <span class="gk">阻力</span> <b class="num">49000</b> / <b class="num">68000</b> / <b class="num">71000</b> · <span class="gk">触发</span> 收盘站上<b class="num">48000</b>则有望酝酿延续（反弹第一目标<b class="num">54</b>k-<b class="num">58</b>k：喇叭破位约<b class="num">54</b>k、<b class="num">0.382</b>约<b class="num">56</b>k、趋势线约<b class="num">59</b>k；<b class="num">4</b>小时收敛突破指向<b class="num">58-59</b>k）；跌破<b class="num">46500</b>则谨慎；<b class="num">71</b>k下方遭拒仍可能下探更低（200日线现约<b class="num">68</b>k） · <span class="gk">目标</span> <b class="num">54000</b> / <b class="num">56000</b> / <b class="num">58000</b> / <b class="num">59000</b></div>
+    <a class="g-t tslink" href="https://www.youtube.com/watch?v=x-Zt13KS9ng&amp;t=1352s">22:32</a></div><div class="grp-row"><span class="g-b">美投侃新闻</span>
+    <div class="g-p"><span class="gk">触发</span> 关注明年1月底前抗量子升级正式提案草案与社区共识进展</div>
+    <a class="g-t tslink" href="https://www.youtube.com/watch?v=YFRH61jUXZg&amp;t=943s">15:43</a></div>
+    </div><div class="grp">
+      <div class="grp-h"><b>博通</b> <span class="tk">AVGO</span><span class="grp-n">1 位博主</span></div>
+      
+      <div class="grp-row"><span class="g-b">⭐ 视野环球财经</span>
+    <div class="g-p"><span class="gk">支撑</span> <b class="num">324</b> · <span class="gk">阻力</span> <b class="num">394</b> · <span class="gk">买点</span> <b class="num">372</b> · <span class="gk">触发</span> 盘中回撤接近<b class="num">372</b>（今日最低<b class="num">378</b>已接近）时分批找波段机会，波段止损放在<b class="num">324</b>；若无法承受止损空间则放弃技术面右侧</div>
+    <a class="g-t tslink" href="https://www.youtube.com/watch?v=vdzxXEctjqA&amp;t=1028s">17:08</a></div>
+    </div><div class="grp">
+      <div class="grp-h"><b>闪迪</b> <span class="tk">SNDK</span><span class="grp-n">1 位博主</span></div>
+      
+      <div class="grp-row"><span class="g-b">阳光财经</span>
+    <div class="g-p"><span class="gk">触发</span> NAND供过于求预期发酵时股价将提前走弱，反弹视作弱势修复而非趋势反转</div>
+    <a class="g-t tslink" href="https://www.youtube.com/watch?v=M0dKQSeyrGQ&amp;t=601s">10:01</a></div>
+    </div><div class="grp">
+      <div class="grp-h"><b>迈威尔</b> <span class="tk">MRVL</span><span class="grp-n">1 位博主</span></div>
+      
+      <div class="grp-row"><span class="g-b">The Trading Apologist</span>
+    <div class="g-p"><span class="gk">支撑</span> <b class="num">141</b> · <span class="gk">触发</span> 从<b class="num">141</b>附近反弹则看涨延续；跌破<b class="num">141</b>支撑则回调加深；上攻<b class="num">200</b>前须先突破RSI下降趋势线 · <span class="gk">目标</span> <b class="num">200</b></div>
+    <a class="g-t tslink" href="https://www.youtube.com/watch?v=x-Zt13KS9ng&amp;t=1193s">19:53</a></div>
+    </div><div class="grp">
+      <div class="grp-h"><b>英特尔</b> <span class="tk">INTC</span><span class="grp-n">1 位博主</span></div>
+      
+      <div class="grp-row"><span class="g-b">⭐ 视野环球财经</span>
+    <div class="g-p"><span class="gk">触发</span> 待出口管制法案签字/否决流程与许可证结果明朗后再评估，承诺兑现前不追</div>
+    <a class="g-t tslink" href="https://www.youtube.com/watch?v=vdzxXEctjqA&amp;t=880s">14:40</a></div>
+    </div><div class="grp">
+      <div class="grp-h"><b>亚马逊</b> <span class="tk">AMZN</span><span class="grp-n">1 位博主</span></div>
+      
+      <div class="grp-row"><span class="g-b">⭐ 视野环球财经</span>
+    <div class="g-p"><span class="gk">买点</span> <b class="num">272</b> · <span class="gk">触发</span> <b class="num">272</b>最后一个压力已过、上方无压力，买完慢慢持有等新高，期望值每天0.5-1个点；下一验证点为一季度财报</div>
+    <a class="g-t tslink" href="https://www.youtube.com/watch?v=vdzxXEctjqA&amp;t=1086s">18:06</a></div>
+    </div><div class="grp">
+      <div class="grp-h"><b>Arm</b> <span class="tk">ARM</span><span class="grp-n">1 位博主</span></div>
+      
+      <div class="grp-row"><span class="g-b">The Trading Apologist</span>
+    <div class="g-p"><span class="gk">触发</span> 在缺口回补位（与Fib重合）设警报，等待更高低点入场；第四次触碰后向上突破日线RSI下降趋势线则确认走强</div>
+    <a class="g-t tslink" href="https://www.youtube.com/watch?v=x-Zt13KS9ng&amp;t=1242s">20:42</a></div>
+    </div><div class="grp">
+      <div class="grp-h"><b>Astera Labs</b> <span class="tk">ALAB</span><span class="grp-n">1 位博主</span></div>
+      
+      <div class="grp-row"><span class="g-b">The Trading Apologist</span>
+    <div class="g-p"><span class="gk">触发</span> 收敛RSI区间向上突破则看涨（若能配合Zweig冲刺打钩更佳）；区间向下跌破则走重、警惕更低低点</div>
+    <a class="g-t tslink" href="https://www.youtube.com/watch?v=x-Zt13KS9ng&amp;t=1303s">21:43</a></div>
+    </div><div class="grp">
+      <div class="grp-h"><b>科磊</b> <span class="tk">KLAC</span><span class="grp-n">1 位博主</span></div>
+      
+      <div class="grp-row"><span class="g-b">The Trading Apologist</span>
+    <div class="g-p"><span class="gk">触发</span> 法案签署前回避；观察对华敞口消息与板块卖压是否缓解</div>
+    <a class="g-t tslink" href="https://www.youtube.com/watch?v=x-Zt13KS9ng&amp;t=842s">14:02</a></div>
+    </div><div class="grp">
+      <div class="grp-h"><b>应用材料</b> <span class="tk">AMAT</span><span class="grp-n">1 位博主</span></div>
+      
+      <div class="grp-row"><span class="g-b">The Trading Apologist</span>
+    <div class="g-p"><span class="gk">触发</span> 法案签署前回避；等对华敞口影响明确后再评估</div>
+    <a class="g-t tslink" href="https://www.youtube.com/watch?v=x-Zt13KS9ng&amp;t=842s">14:02</a></div>
+    </div><div class="grp">
+      <div class="grp-h"><b>Zcash</b> <span class="tk">ZEC</span><span class="grp-n">1 位博主</span></div>
+      
+      <div class="grp-row"><span class="g-b">The Trading Apologist</span>
+    <div class="g-p"><span class="gk">支撑</span> <b class="num">670</b> / <b class="num">700</b> · <span class="gk">触发</span> 回落不希望跌破<b class="num">670</b>；再次守住<b class="num">700</b>（与Fib 50%位及前高共振）是延续最强信号；跌破<b class="num">700</b>则信号转弱需谨慎</div>
+    <a class="g-t tslink" href="https://www.youtube.com/watch?v=x-Zt13KS9ng&amp;t=1356s">22:36</a></div>
+    </div><div class="grp">
+      <div class="grp-h"><b>以太坊</b> <span class="tk">ETH</span><span class="grp-n">1 位博主</span></div>
+      
+      <div class="grp-row"><span class="g-b">The Trading Apologist</span>
+    <div class="g-p"><span class="gk">触发</span> 相对强势延续则关注，但博主提示重点关注对象仍是BTC与ZEC</div>
+    <a class="g-t tslink" href="https://www.youtube.com/watch?v=x-Zt13KS9ng&amp;t=1783s">29:43</a></div>
+    </div><div class="grp">
+      <div class="grp-h"><b>Solana</b> <span class="tk">SOL</span><span class="grp-n">1 位博主</span></div>
+      
+      <div class="grp-row"><span class="g-b">The Trading Apologist</span>
+    <div class="g-p"><span class="gk">触发</span> 相对弱势未改善前观望；博主提示主流币中优先关注BTC与ZEC</div>
+    <a class="g-t tslink" href="https://www.youtube.com/watch?v=x-Zt13KS9ng&amp;t=1773s">29:33</a></div>
+    </div><div class="grp">
+      <div class="grp-h"><b>10年期美债收益率</b> <span class="tk">^TNX</span><span class="grp-n">1 位博主</span></div>
+      
+      <div class="grp-row"><span class="g-b">The Trading Apologist</span>
+    <div class="g-p"><span class="gk">触发</span> 突破<b class="num">55</b>周期均线则收益率上行确认、股市承压；守住均线下方则逆风暂缓</div>
+    <a class="g-t tslink" href="https://www.youtube.com/watch?v=x-Zt13KS9ng&amp;t=1136s">18:56</a></div>
+    </div><div class="grp">
+      <div class="grp-h"><b>美元指数</b> <span class="tk">DXY</span><span class="grp-n">1 位博主</span></div>
+      
+      <div class="grp-row"><span class="g-b">The Trading Apologist</span>
+    <div class="g-p"><span class="gk">触发</span> 在阻力位停滞，等待方向性突破后再作判断</div>
+    <a class="g-t tslink" href="https://www.youtube.com/watch?v=x-Zt13KS9ng&amp;t=1135s">18:55</a></div>
+    </div><div class="grp">
+      <div class="grp-h"><b>耐克</b> <span class="tk">NKE</span><span class="grp-n">1 位博主</span></div>
+      
+      <div class="grp-row"><span class="g-b">美投侃新闻</span>
+    <div class="g-p"><span class="gk">触发</span> 关注后续大球星签约动向与销售回暖数据，球星流失延续则承压逻辑强化</div>
+    <a class="g-t tslink" href="https://www.youtube.com/watch?v=YFRH61jUXZg&amp;t=1214s">20:14</a></div>
+    </div></div>
+
+<div class="sec" id="s6"><div class="sec-h">⚠️ 六、分歧标的<span class="sec-sub">多空一句对比</span></div><div class="vs">
+        <div class="vs-sum"><b>迈威尔 <span class="tk">MRVL</span></b> — 多空对峙：1 位看多 vs 1 位看空。</div>
+        <div class="vs-cols"><div class="vs-col bull">
+        <span class="op-c">🟢 The Trading Apologist <span class="st c-up">看多</span></span>
+        <p>迈威尔周二受挫但盘中创更高高点，回补缺口后尾盘回升</p>
+        <div class="op-ts">⏱ <a href="https://www.youtube.com/watch?v=x-Zt13KS9ng&amp;t=1193s" class="tslink">19:53 回看</a></div>
+      </div><div class="vs-col bear">
+        <span class="op-c">🔴 NaNa说美股 <span class="st c-down">看空</span></span>
+        <p>因光通信/互联业务暴露于AI基建，同受芯片法案情绪冲击遭明显抛售</p>
+        <div class="op-ts">⏱ <a href="https://www.youtube.com/watch?v=D4IEn5oezsg&amp;t=937s" class="tslink">15:37 回看</a></div>
+      </div></div>
+      </div></div>
+
+<div class="sec" id="s7">
+    <div class="sec-h">📅 本周日历 · 接下来关注什么<span class="sec-sub">从 5 位博主观点中汇总的前瞻事件</span></div>
+    <div class="cal"><div class="cal-r key">
+      <div class="cal-d">周三</div>
+      <div class="cal-e">标普守住<b class="num">7250</b>就算赢；圣诞前若能推上<b class="num">7500</b>上方是大惊喜；明天（周三）关注PCE能否给圣诞前定性走势，<b class="num">24</b>号半天交易（提前至下午<b class="num">1</b>点收盘）不更新<span class="cal-src">（视野环球财经）</span></div>
+    </div><div class="cal-r key">
+      <div class="cal-d">周四</div>
+      <div class="cal-e">①芯片出口法案（转写称MATCH法案）已过国会待特朗普签署：Blackwell对华全面禁售，设备商服务在华已装机台也需许可证，商务部<b class="num">90</b>天内列出关键设备清单，荷兰/日本<b class="num">150</b>天内跟进否则美方规则适用于其设备；②明日东部<b class="num">8</b>:<b class="num">30</b>公布核心PCE、最终GDP与初请失<span class="cal-src">（The Trading Apologist）</span></div>
+    </div></div>
+  </div>
+
+<nav class="snav snav2"><a href="/">← 返回首页</a><span class="rt"><a href="#">↑ 回到顶部</a></span></nav><div class="foot">AI 自动整理自 YouTube 公开视频 · 价位数字已高亮标注 · 时间戳可点击回看 · 不构成投资建议<br>
+ℹ️ 倾向口径：明确多空观点取多数，中性不计入 · 博主原话为语音转写、常见错别字已自动修正</div>
+<div class="bstamp">页面构建于 12-23 14:33（北京时间）· 若版式异常请强制刷新（浏览器缓存约10分钟）</div></div><button id="toTop" type="button" aria-label="回到顶部">↑</button><script>(function(){var b=document.getElementById('toTop');if(!b)return;var on=false;addEventListener('scroll',function(){var s=window.scrollY>600;if(s!==on){on=s;b.classList.toggle('show',s);}},{passive:true});b.addEventListener('click',function(){window.scrollTo({top:0,behavior:'smooth'});});})();</script></body></html>
