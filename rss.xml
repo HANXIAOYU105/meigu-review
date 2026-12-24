@@ -6,7 +6,14 @@
     <atom:link href="https://meigu.nazhiyijia.top/rss.xml" rel="self" type="application/rss+xml"/>
     <description>每日自动整理 8 位 YouTube 美股博主与猫姐 X 帖文的核心观点、关键价位与多空倾向</description>
     <language>zh-CN</language>
-    <lastBuildDate>Wed, 23 Dec 2026 06:41:26 GMT</lastBuildDate>
+    <lastBuildDate>Thu, 24 Dec 2026 04:47:53 GMT</lastBuildDate>
+    <item>
+      <title>美股复盘日报 2026.12.23（4 视频 · 52 观点 · 中性）</title>
+      <link>https://meigu.nazhiyijia.top/reports/2026-12-23.html</link>
+      <guid isPermaLink="true">https://meigu.nazhiyijia.top/reports/2026-12-23.html</guid>
+      <pubDate>Wed, 23 Dec 2026 12:00:00 GMT</pubDate>
+      <description>8 个持仓观点 · 51 条带价位 · 多空倾向中性。含前一天美股三大指数与回撤。</description>
+    </item>
     <item>
       <title>美股复盘日报 2026.12.22（5 视频 · 58 观点 · 中性）</title>
       <link>https://meigu.nazhiyijia.top/reports/2026-12-22.html</link>
@@ -27,13 +34,6 @@
       <guid isPermaLink="true">https://meigu.nazhiyijia.top/reports/2026-12-18.html</guid>
       <pubDate>Fri, 18 Dec 2026 12:00:00 GMT</pubDate>
       <description>8 个持仓观点 · 73 条带价位 · 多空倾向中性。含前一天美股三大指数与回撤。</description>
-    </item>
-    <item>
-      <title>美股复盘日报 2026.12.17（4 视频 · 33 观点 · 偏多）</title>
-      <link>https://meigu.nazhiyijia.top/reports/2026-12-17.html</link>
-      <guid isPermaLink="true">https://meigu.nazhiyijia.top/reports/2026-12-17.html</guid>
-      <pubDate>Thu, 17 Dec 2026 12:00:00 GMT</pubDate>
-      <description>7 个持仓观点 · 33 条带价位 · 多空倾向偏多。含前一天美股三大指数与回撤。</description>
     </item>
   </channel>
 </rss>
